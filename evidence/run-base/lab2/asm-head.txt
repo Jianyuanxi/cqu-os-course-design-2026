@@ -1,0 +1,120 @@
+
+out/lab2/miniEuler.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .start_bspinit:
+
+0000000040200000 <OsElxState>:
+    40200000:	d5384246 	mrs	x6, currentel
+    40200004:	d2800082 	mov	x2, #0x4                   	// #4
+    40200008:	6b0200df 	cmp	w6, w2
+    4020000c:	54000420 	b.eq	40200090 <Start>  // b.none
+
+0000000040200010 <OsEl2Entry>:
+    40200010:	d53ce10a 	mrs	x10, cnthctl_el2
+    40200014:	b240054a 	orr	x10, x10, #0x3
+    40200018:	d51ce10a 	msr	cnthctl_el2, x10
+    4020001c:	d538000a 	mrs	x10, midr_el1
+    40200020:	d53800a1 	mrs	x1, mpidr_el1
+    40200024:	d51c000a 	msr	vpidr_el2, x10
+    40200028:	d51c00a1 	msr	vmpidr_el2, x1
+    4020002c:	d2867fea 	mov	x10, #0x33ff                	// #13311
+    40200030:	d51c114a 	msr	cptr_el2, x10
+    40200034:	d51c117f 	msr	hstr_el2, xzr
+    40200038:	d2b0000a 	mov	x10, #0x80000000            	// #2147483648
+    4020003c:	b263014a 	orr	x10, x10, #0x20000000
+    40200040:	9265f94a 	and	x10, x10, #0xfffffffffbffffff
+    40200044:	9261f94a 	and	x10, x10, #0xffffffffbfffffff
+    40200048:	9264f94a 	and	x10, x10, #0xfffffffff7ffffff
+    4020004c:	927af94a 	and	x10, x10, #0xffffffffffffffdf
+    40200050:	927bf94a 	and	x10, x10, #0xffffffffffffffef
+    40200054:	927cf94a 	and	x10, x10, #0xfffffffffffffff7
+    40200058:	9272f94a 	and	x10, x10, #0xffffffffffffdfff
+    4020005c:	9271f94a 	and	x10, x10, #0xffffffffffffbfff
+    40200060:	d51c110a 	msr	hcr_el2, x10
+
+0000000040200064 <OsEl2SwitchToEl1>:
+    40200064:	10000160 	adr	x0, 40200090 <Start>
+    40200068:	d51c411f 	msr	sp_el1, xzr
+    4020006c:	d51c4020 	msr	elr_el2, x0
+    40200070:	aa1f03e0 	mov	x0, xzr
+    40200074:	58000334 	ldr	x20, 402000d8 <OsEnterReset+0x8>
+    40200078:	d51c4014 	msr	spsr_el2, x20
+    4020007c:	d50c839f 	tlbi	alle1is
+    40200080:	d508751f 	ic	iallu
+    40200084:	d5033f9f 	dsb	sy
+    40200088:	d5033fdf 	isb
+    4020008c:	d69f03e0 	eret
+
+0000000040200090 <Start>:
+    40200090:	58000280 	ldr	x0, 402000e0 <OsEnterReset+0x10>
+    40200094:	580002a1 	ldr	x1, 402000e8 <OsEnterReset+0x18>
+    40200098:	eb01001f 	cmp	x0, x1
+    4020009c:	54000062 	b.cs	402000a8 <Start+0x18>  // b.hs, b.nlast
+    402000a0:	f800841f 	str	xzr, [x0], #8
+    402000a4:	17fffffd 	b	40200098 <Start+0x8>
+    402000a8:	58000241 	ldr	x1, 402000f0 <OsEnterReset+0x20>
+    402000ac:	927cec3f 	and	sp, x1, #0xfffffffffffffff0
+    402000b0:	d538e10a 	mrs	x10, cntkctl_el1
+    402000b4:	b240054a 	orr	x10, x10, #0x3
+    402000b8:	d518e10a 	msr	cntkctl_el1, x10
+    402000bc:	d5381041 	mrs	x1, cpacr_el1
+    402000c0:	b26c0421 	orr	x1, x1, #0x300000
+    402000c4:	d5181041 	msr	cpacr_el1, x1
+    402000c8:	d5033fdf 	isb
+    402000cc:	14000049 	b	402001f0 <OsEnterMain>
+
+00000000402000d0 <OsEnterReset>:
+    402000d0:	14000000 	b	402000d0 <OsEnterReset>
+    402000d4:	00000000 	udf	#0
+    402000d8:	000003c5 	.word	0x000003c5
+    402000dc:	00000000 	.word	0x00000000
+    402000e0:	402210a0 	.word	0x402210a0
+    402000e4:	00000000 	.word	0x00000000
+    402000e8:	402210a0 	.word	0x402210a0
+    402000ec:	00000000 	.word	0x00000000
+    402000f0:	40221088 	.word	0x40221088
+    402000f4:	00000000 	.word	0x00000000
+
+Disassembly of section .start_text:
+
+00000000402000f8 <main>:
+    402000f8:	d108c3ff 	sub	sp, sp, #0x230
+    402000fc:	a9007bfd 	stp	x29, x30, [sp]
+    40200100:	910003fd 	mov	x29, sp
+    40200104:	f9000bf3 	str	x19, [sp, #16]
+    40200108:	9400003e 	bl	40200200 <PRT_UartInit>
+    4020010c:	90000000 	adrp	x0, 40200000 <OsElxState>
+    40200110:	9132e000 	add	x0, x0, #0xcb8
+    40200114:	94000070 	bl	402002d4 <PRT_Printf>
+    40200118:	9100a3f3 	add	x19, sp, #0x28
+    4020011c:	90000000 	adrp	x0, 40200000 <OsElxState>
+    40200120:	91331800 	add	x0, x0, #0xcc6
+    40200124:	9400006c 	bl	402002d4 <PRT_Printf>
+    40200128:	90000000 	adrp	x0, 40200000 <OsElxState>
+    4020012c:	91348400 	add	x0, x0, #0xd21
+    40200130:	94000069 	bl	402002d4 <PRT_Printf>
+    40200134:	90000000 	adrp	x0, 40200000 <OsElxState>
+    40200138:	9135f000 	add	x0, x0, #0xd7c
+    4020013c:	94000066 	bl	402002d4 <PRT_Printf>
+    40200140:	90000000 	adrp	x0, 40200000 <OsElxState>
+    40200144:	91375c00 	add	x0, x0, #0xdd7
+    40200148:	94000063 	bl	402002d4 <PRT_Printf>
+    4020014c:	90000000 	adrp	x0, 40200000 <OsElxState>
+    40200150:	9138c800 	add	x0, x0, #0xe32
+    40200154:	94000060 	bl	402002d4 <PRT_Printf>
+    40200158:	90000000 	adrp	x0, 40200000 <OsElxState>
+    4020015c:	913a3400 	add	x0, x0, #0xe8d
+    40200160:	9400005d 	bl	402002d4 <PRT_Printf>
+    40200164:	52800141 	mov	w1, #0xa                   	// #10
+    40200168:	90000000 	adrp	x0, 40200000 <OsElxState>
+    4020016c:	913ba000 	add	x0, x0, #0xee8
+    40200170:	94000059 	bl	402002d4 <PRT_Printf>
+    40200174:	52800543 	mov	w3, #0x2a                  	// #42
+    40200178:	128000c1 	mov	w1, #0xfffffff9            	// #-7
+    4020017c:	2a0303e2 	mov	w2, w3
+    40200180:	90000004 	adrp	x4, 40200000 <OsElxState>
+    40200184:	90000000 	adrp	x0, 40200000 <OsElxState>
+    40200188:	913c2484 	add	x4, x4, #0xf09
+    4020018c:	913c3000 	add	x0, x0, #0xf0c
+    40200190:	94000051 	bl	402002d4 <PRT_Printf>

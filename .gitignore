@@ -1,0 +1,36 @@
+# 编译与仿真临时产物（证据日志统一归档到 evidence/，不直接提交 labs/*/out）
+labs/*/out/
+labs/*/run-*/
+labs/*/*.dtb
+labs/*/*.dts
+*.o
+*.elf
+*.bin
+*.map
+
+# 保留真机模板头与必要脚本
+!labs/04-kp-realboard/tools/ascend310b_uimage_hdr.bin
+
+# LaTeX 编译辅助文件
+report/*.aux
+report/*.log
+report/*.toc
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.xdv
+report/*.bbl
+report/*.blg
+report/sections/*.aux
+
+# 视频工程中间大文件
+video/raw/
+video/tmp/
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/

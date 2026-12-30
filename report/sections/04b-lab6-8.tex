@@ -1,0 +1,57 @@
+\clearpage
+\section{任务创建与调度（lab6）}
+\subsection{任务状态与第一次切换}
+请从 \code{PRT_TaskCreate} 开始，追踪任务栈初始化、Resume 和 \code{OsActivate}。在任务返回路径中找到 \code{OsTaskExit} 和移出就绪队列的代码。
+\begin{lstlisting}
+python3 tools/check.py 6 6c
+\end{lstlisting}
+\subsection{优先级交换实验}
+保持创建顺序和循环次数一致，比较两组优先级下的执行次序。统计任务函数中的输出，单独标注主函数打印的启动信息。
+\shot{06}{优先级交换前后的任务执行顺序}{截图中保留每个任务的入口、循环次数、退出和 Idle 标记。}
+\begin{records}{任务 1 / 2 优先级}{首个运行任务与次数}{退出顺序与最终状态}
+\blankrow{30 / 35}
+\blankrow{35 / 30}
+\end{records}
+\subsection{结果分析}
+\guide{区分已创建、已就绪与正在执行。结合高优先级任务退出的时机，解释另一个任务何时获得 CPU。}
+\par\fillin{画出本组任务的状态变化，说明能否据此判断同优先级轮转、延时或退出资源回收。}
+
+\clearpage
+\section{信号量与同步（lab7）}
+\subsection{等待与唤醒}
+任务 2 优先级为 30，执行 P。任务 1 优先级为 35，执行 V。请分别记录进入调用和调用返回的时刻，结合挂入等待链、移出就绪队列、恢复就绪和重新调度解释事件次序。
+\begin{lstlisting}
+python3 tools/check.py 7 7c
+\end{lstlisting}
+\subsection{初始计数对照}
+\shot{07}{两种信号量初值下的 P/V 事件及探测结果}{标出 P、V 的进入与返回，保留独立探测返回码和复用结果。}
+\begin{records}{初始计数}{四个事件的实际次序}{阻塞与抢占的依据}
+\blankrow{0}
+\blankrow{1}
+\end{records}
+\subsection{接口边界与错误码}
+\begin{records}{探测条件}{十六进制返回码}{对应宏及任务状态}
+\blankrow{空信号量，等待 0}
+\blankrow{空信号量，等待 5}
+\blankrow{非法句柄}
+\end{records}
+\guide{有限阻塞请求会被拒绝。结合后续 Post 和零等待 Pend 的结果，说明拒绝请求为何应发生在改变等待队列之前。}
+\par\fillin{解释 P 可能先于 V 返回的条件，以及两种初值下的差异。}
+
+\clearpage
+\section{分页内存管理（lab8）}
+\subsection{地址布局与页表建立}
+从启动汇编调用 \code{mmu_init} 的位置开始，核对页表区域和映射属性。请说明 4 KiB 翻译粒度与 L2 块、L3 页的区别，记录初始化失败时的执行路径。
+\begin{lstlisting}
+python3 tools/check.py 8
+\end{lstlisting}
+\begin{records}{区域}{起始 VA、PA 与长度}{末级及内存属性}
+\blankrow{镜像、栈与页表}
+\blankrow{GIC}
+\blankrow{PL011}
+\end{records}
+\subsection{寄存器与地址转换验证}
+\shot{08}{MMU 控制寄存器与地址转换正反例}{记录 TTBR0、SCTLR、TCR、MAIR 和四次地址转换的 PAR。}
+\guide{先读 PAR 的最低位，再决定是否还原 PA。比较主程序、GICD、串口页和相邻页的结果。负例仅用地址转换指令探测。}
+\par\fillin{列出控制寄存器值，解释 M、C、I 位及相邻页的转换结果。}
+\par\fillin{说明本实验能否证明高半地址映射，比较 lab8 与 lab10 的启动行为。}

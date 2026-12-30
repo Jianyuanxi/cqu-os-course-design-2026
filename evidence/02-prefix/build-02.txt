@@ -1,0 +1,35 @@
+[ 12%] Building C object kernel/shell/CMakeFiles/shell.dir/shmsg.c.obj
+[ 12%] Building ASM object bsp/CMakeFiles/bsp.dir/start.S.obj
+[ 16%] Building C object kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+[ 12%] Building C object kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+[ 20%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+[ 20%] Built target tick
+[ 20%] Built target shell
+[ 24%] Building C object bsp/CMakeFiles/bsp.dir/print.c.obj
+[ 28%] Building C object kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+[ 32%] Building C object kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+[ 36%] Building C object kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+[ 40%] Building C object bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+[ 40%] Built target sys
+[ 40%] Built target sched
+[ 44%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+[ 48%] Building C object kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+[ 52%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+[ 52%] Built target task
+[ 56%] Building C object kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+[ 60%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+[ 64%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+[ 68%] Building C object bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+[ 72%] Building C object bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+[ 72%] Built target sem
+[ 72%] Built target hwi
+[ 76%] Building C object bsp/CMakeFiles/bsp.dir/timer.c.obj
+[ 80%] Building C object bsp/CMakeFiles/bsp.dir/mmu.c.obj
+[ 84%] Building ASM object bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+[ 88%] Building C object bsp/CMakeFiles/bsp.dir/pl011.c.obj
+[ 88%] Built target bsp
+[ 96%] Building C object CMakeFiles/miniEuler.elf.dir/tmp/os-stage0/02-qemu-port/tools/memory.c.obj
+[ 96%] Building C object CMakeFiles/miniEuler.elf.dir/main.c.obj
+[100%] Linking C executable miniEuler.elf
+/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/bin/ld: warning: miniEuler.elf has a LOAD segment with RWX permissions
+[100%] Built target miniEuler.elf

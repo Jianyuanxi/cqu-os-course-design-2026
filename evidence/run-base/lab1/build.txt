@@ -1,0 +1,53 @@
+cmake -S lab1/src -B out/lab1
+-- The C compiler identification is GNU 13.3.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/aarch64-linux-gnu-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/aarch64-linux-gnu-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (6.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/os-stage0/03-qemu-labs/out/lab1
+cmake --build out/lab1 --parallel 6 --verbose
+Change Dir: '/tmp/os-stage0/03-qemu-labs/out/lab1'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile -j6
+/usr/bin/cmake -S/tmp/os-stage0/03-qemu-labs/lab1/src -B/tmp/os-stage0/03-qemu-labs/out/lab1 --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /tmp/os-stage0/03-qemu-labs/out/lab1/CMakeFiles /tmp/os-stage0/03-qemu-labs/out/lab1//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/depend
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+cd /tmp/os-stage0/03-qemu-labs/out/lab1 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab1/src /tmp/os-stage0/03-qemu-labs/lab1/src/bsp /tmp/os-stage0/03-qemu-labs/out/lab1 /tmp/os-stage0/03-qemu-labs/out/lab1/bsp /tmp/os-stage0/03-qemu-labs/out/lab1/bsp/CMakeFiles/bsp.dir/DependInfo.cmake "--color="
+Dependee "/tmp/os-stage0/03-qemu-labs/out/lab1/bsp/CMakeFiles/bsp.dir/DependInfo.cmake" is newer than depender "/tmp/os-stage0/03-qemu-labs/out/lab1/bsp/CMakeFiles/bsp.dir/depend.internal".
+Dependee "/tmp/os-stage0/03-qemu-labs/out/lab1/bsp/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/tmp/os-stage0/03-qemu-labs/out/lab1/bsp/CMakeFiles/bsp.dir/depend.internal".
+Scanning dependencies of target bsp
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/build
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+[ 50%] Building ASM object bsp/CMakeFiles/bsp.dir/start.S.obj
+[ 50%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab1/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/os-stage0/03-qemu-labs/lab1/src/include -I/tmp/os-stage0/03-qemu-labs/lab1/src/bsp -g -fno-pie -g -o CMakeFiles/bsp.dir/start.S.obj -c /tmp/os-stage0/03-qemu-labs/lab1/src/bsp/start.S
+cd /tmp/os-stage0/03-qemu-labs/out/lab1/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/os-stage0/03-qemu-labs/lab1/src/include -I/tmp/os-stage0/03-qemu-labs/lab1/src/bsp -g -fno-pie -g -o CMakeFiles/bsp.dir/prt_reset_vector.S.obj -c /tmp/os-stage0/03-qemu-labs/lab1/src/bsp/prt_reset_vector.S
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+[ 50%] Built target bsp
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/depend
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+cd /tmp/os-stage0/03-qemu-labs/out/lab1 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab1/src /tmp/os-stage0/03-qemu-labs/lab1/src /tmp/os-stage0/03-qemu-labs/out/lab1 /tmp/os-stage0/03-qemu-labs/out/lab1 /tmp/os-stage0/03-qemu-labs/out/lab1/CMakeFiles/miniEuler.elf.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/build
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+[ 75%] Building C object CMakeFiles/miniEuler.elf.dir/main.c.obj
+/usr/bin/aarch64-linux-gnu-gcc  -I/tmp/os-stage0/03-qemu-labs/lab1/src/include -I/tmp/os-stage0/03-qemu-labs/lab1/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT CMakeFiles/miniEuler.elf.dir/main.c.obj -MF CMakeFiles/miniEuler.elf.dir/main.c.obj.d -o CMakeFiles/miniEuler.elf.dir/main.c.obj -c /tmp/os-stage0/03-qemu-labs/lab1/src/main.c
+[100%] Linking C executable miniEuler.elf
+/usr/bin/cmake -E cmake_link_script CMakeFiles/miniEuler.elf.dir/link.txt --verbose=1
+/usr/bin/aarch64-linux-gnu-gcc -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -nostdlib -static -no-pie -Wl,--build-id=none,-Map,miniEuler.map -T"/tmp/os-stage0/03-qemu-labs/lab1/src/aarch64-kp.ld" CMakeFiles/miniEuler.elf.dir/main.c.obj bsp/CMakeFiles/bsp.dir/start.S.obj bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj -o miniEuler.elf 
+/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/bin/ld: warning: miniEuler.elf has a LOAD segment with RWX permissions
+/usr/bin/aarch64-linux-gnu-objcopy -O binary /tmp/os-stage0/03-qemu-labs/out/lab1/miniEuler.elf /tmp/os-stage0/03-qemu-labs/out/lab1/miniEuler.bin
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+[100%] Built target miniEuler.elf
+gmake[1]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab1'
+/usr/bin/cmake -E cmake_progress_start /tmp/os-stage0/03-qemu-labs/out/lab1/CMakeFiles 0
+

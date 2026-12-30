@@ -1,0 +1,135 @@
+cmake -S lab7/src -B out/lab7c -DCONTROL=ON
+-- The C compiler identification is GNU 13.3.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/aarch64-linux-gnu-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/aarch64-linux-gnu-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (5.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/os-stage0/03-qemu-labs/out/lab7c
+cmake --build out/lab7c --parallel 6 --verbose
+Change Dir: '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile -j6
+/usr/bin/cmake -S/tmp/os-stage0/03-qemu-labs/lab7/src -B/tmp/os-stage0/03-qemu-labs/out/lab7c --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /tmp/os-stage0/03-qemu-labs/out/lab7c/CMakeFiles /tmp/os-stage0/03-qemu-labs/out/lab7c//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+/usr/bin/gmake  -f kernel/sem/CMakeFiles/sem.dir/build.make kernel/sem/CMakeFiles/sem.dir/depend
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/depend
+/usr/bin/gmake  -f kernel/tick/CMakeFiles/tick.dir/build.make kernel/tick/CMakeFiles/tick.dir/depend
+/usr/bin/gmake  -f kernel/task/CMakeFiles/task.dir/build.make kernel/task/CMakeFiles/task.dir/depend
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab7/src /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/sem /tmp/os-stage0/03-qemu-labs/out/lab7c /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sem /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sem/CMakeFiles/sem.dir/DependInfo.cmake "--color="
+/usr/bin/gmake  -f kernel/sched/CMakeFiles/sched.dir/build.make kernel/sched/CMakeFiles/sched.dir/depend
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab7/src /tmp/os-stage0/03-qemu-labs/lab7/src/bsp /tmp/os-stage0/03-qemu-labs/out/lab7c /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp/CMakeFiles/bsp.dir/DependInfo.cmake "--color="
+/usr/bin/gmake  -f kernel/sys/CMakeFiles/sys.dir/build.make kernel/sys/CMakeFiles/sys.dir/depend
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab7/src /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/tick /tmp/os-stage0/03-qemu-labs/out/lab7c /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/tick /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/tick/CMakeFiles/tick.dir/DependInfo.cmake "--color="
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab7/src /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/task /tmp/os-stage0/03-qemu-labs/out/lab7c /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/task /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/task/CMakeFiles/task.dir/DependInfo.cmake "--color="
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab7/src /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/sched /tmp/os-stage0/03-qemu-labs/out/lab7c /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sched /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sched/CMakeFiles/sched.dir/DependInfo.cmake "--color="
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab7/src /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/sys /tmp/os-stage0/03-qemu-labs/out/lab7c /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sys /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sys/CMakeFiles/sys.dir/DependInfo.cmake "--color="
+Dependee "/tmp/os-stage0/03-qemu-labs/out/lab7c/bsp/CMakeFiles/bsp.dir/DependInfo.cmake" is newer than depender "/tmp/os-stage0/03-qemu-labs/out/lab7c/bsp/CMakeFiles/bsp.dir/depend.internal".
+Dependee "/tmp/os-stage0/03-qemu-labs/out/lab7c/bsp/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/tmp/os-stage0/03-qemu-labs/out/lab7c/bsp/CMakeFiles/bsp.dir/depend.internal".
+Scanning dependencies of target bsp
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+/usr/bin/gmake  -f kernel/tick/CMakeFiles/tick.dir/build.make kernel/tick/CMakeFiles/tick.dir/build
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+/usr/bin/gmake  -f kernel/sem/CMakeFiles/sem.dir/build.make kernel/sem/CMakeFiles/sem.dir/build
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/build
+/usr/bin/gmake  -f kernel/sched/CMakeFiles/sched.dir/build.make kernel/sched/CMakeFiles/sched.dir/build
+/usr/bin/gmake  -f kernel/sys/CMakeFiles/sys.dir/build.make kernel/sys/CMakeFiles/sys.dir/build
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+/usr/bin/gmake  -f kernel/task/CMakeFiles/task.dir/build.make kernel/task/CMakeFiles/task.dir/build
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+[  9%] Building C object kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+[  9%] Building C object kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+[ 14%] Building C object kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sem && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj -MF CMakeFiles/sem.dir/prt_sem.c.obj.d -o CMakeFiles/sem.dir/prt_sem.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/sem/prt_sem.c
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sched && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj -MF CMakeFiles/sched.dir/prt_sched_single.c.obj.d -o CMakeFiles/sched.dir/prt_sched_single.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/sched/prt_sched_single.c
+[ 19%] Building C object kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sys && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj -MF CMakeFiles/sys.dir/prt_sys.c.obj.d -o CMakeFiles/sys.dir/prt_sys.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/sys/prt_sys.c
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/tick && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj -MF CMakeFiles/tick.dir/prt_tick.c.obj.d -o CMakeFiles/tick.dir/prt_tick.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/tick/prt_tick.c
+[ 23%] Building C object kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/task && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/task/CMakeFiles/task.dir/prt_task.c.obj -MF CMakeFiles/task.dir/prt_task.c.obj.d -o CMakeFiles/task.dir/prt_task.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/task/prt_task.c
+[ 28%] Building ASM object bsp/CMakeFiles/bsp.dir/start.S.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -g -fno-pie -g -o CMakeFiles/bsp.dir/start.S.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/bsp/start.S
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+[ 28%] Built target sys
+[ 33%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -g -fno-pie -g -o CMakeFiles/bsp.dir/prt_reset_vector.S.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/bsp/prt_reset_vector.S
+[ 33%] Built target tick
+[ 38%] Building C object bsp/CMakeFiles/bsp.dir/print.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/print.c.obj -MF CMakeFiles/bsp.dir/print.c.obj.d -o CMakeFiles/bsp.dir/print.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/bsp/print.c
+[ 42%] Building C object bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj -MF CMakeFiles/bsp.dir/vsnprintf_s.c.obj.d -o CMakeFiles/bsp.dir/vsnprintf_s.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/bsp/vsnprintf_s.c
+[ 42%] Built target sched
+/usr/bin/gmake  -f kernel/hwi/CMakeFiles/hwi.dir/build.make kernel/hwi/CMakeFiles/hwi.dir/depend
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab7/src /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/hwi /tmp/os-stage0/03-qemu-labs/out/lab7c /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/hwi /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/hwi/CMakeFiles/hwi.dir/DependInfo.cmake "--color="
+[ 47%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -g -fno-pie -g -o CMakeFiles/bsp.dir/prt_vector.S.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/bsp/prt_vector.S
+[ 52%] Building C object kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/task && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj -MF CMakeFiles/task.dir/prt_task_init.c.obj.d -o CMakeFiles/task.dir/prt_task_init.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/task/prt_task_init.c
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+/usr/bin/gmake  -f kernel/hwi/CMakeFiles/hwi.dir/build.make kernel/hwi/CMakeFiles/hwi.dir/build
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+[ 57%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/hwi && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj -MF CMakeFiles/hwi.dir/prt_gic_init.c.obj.d -o CMakeFiles/hwi.dir/prt_gic_init.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/hwi/prt_gic_init.c
+[ 61%] Building C object kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/sem && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj -MF CMakeFiles/sem.dir/prt_sem_init.c.obj.d -o CMakeFiles/sem.dir/prt_sem_init.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/sem/prt_sem_init.c
+[ 66%] Building C object bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/prt_exc.c.obj -MF CMakeFiles/bsp.dir/prt_exc.c.obj.d -o CMakeFiles/bsp.dir/prt_exc.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/bsp/prt_exc.c
+[ 71%] Building C object bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/hwi_init.c.obj -MF CMakeFiles/bsp.dir/hwi_init.c.obj.d -o CMakeFiles/bsp.dir/hwi_init.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/bsp/hwi_init.c
+[ 76%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/hwi && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj -MF CMakeFiles/hwi.dir/prt_gicd_init.c.obj.d -o CMakeFiles/hwi.dir/prt_gicd_init.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/hwi/prt_gicd_init.c
+[ 80%] Building C object bsp/CMakeFiles/bsp.dir/timer.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/bsp && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/timer.c.obj -MF CMakeFiles/bsp.dir/timer.c.obj.d -o CMakeFiles/bsp.dir/timer.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/bsp/timer.c
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+[ 80%] Built target sem
+[ 85%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c/kernel/hwi && /usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj -MF CMakeFiles/hwi.dir/prt_gicr_init.c.obj.d -o CMakeFiles/hwi.dir/prt_gicr_init.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/kernel/hwi/prt_gicr_init.c
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+[ 85%] Built target task
+[ 85%] Built target bsp
+[ 85%] Built target hwi
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/depend
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+cd /tmp/os-stage0/03-qemu-labs/out/lab7c && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/os-stage0/03-qemu-labs/lab7/src /tmp/os-stage0/03-qemu-labs/lab7/src /tmp/os-stage0/03-qemu-labs/out/lab7c /tmp/os-stage0/03-qemu-labs/out/lab7c /tmp/os-stage0/03-qemu-labs/out/lab7c/CMakeFiles/miniEuler.elf.dir/DependInfo.cmake "--color="
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/build
+gmake[2]: Entering directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+[ 95%] Building C object CMakeFiles/miniEuler.elf.dir/main.c.obj
+[ 95%] Building C object CMakeFiles/miniEuler.elf.dir/tmp/os-stage0/03-qemu-labs/tools/memory.c.obj
+/usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT CMakeFiles/miniEuler.elf.dir/main.c.obj -MF CMakeFiles/miniEuler.elf.dir/main.c.obj.d -o CMakeFiles/miniEuler.elf.dir/main.c.obj -c /tmp/os-stage0/03-qemu-labs/lab7/src/main.c
+/usr/bin/aarch64-linux-gnu-gcc -DINITIAL_COUNT=1 -I/tmp/os-stage0/03-qemu-labs/lab7/src/include -I/tmp/os-stage0/03-qemu-labs/lab7/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT CMakeFiles/miniEuler.elf.dir/tmp/os-stage0/03-qemu-labs/tools/memory.c.obj -MF CMakeFiles/miniEuler.elf.dir/tmp/os-stage0/03-qemu-labs/tools/memory.c.obj.d -o CMakeFiles/miniEuler.elf.dir/tmp/os-stage0/03-qemu-labs/tools/memory.c.obj -c /tmp/os-stage0/03-qemu-labs/tools/memory.c
+[100%] Linking C executable miniEuler.elf
+/usr/bin/cmake -E cmake_link_script CMakeFiles/miniEuler.elf.dir/link.txt --verbose=1
+/usr/bin/aarch64-linux-gnu-gcc -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -nostdlib -static -no-pie -Wl,--build-id=none,-Map,miniEuler.map -T"/tmp/os-stage0/03-qemu-labs/lab7/src/aarch64-kp.ld" CMakeFiles/miniEuler.elf.dir/main.c.obj "CMakeFiles/miniEuler.elf.dir/tmp/os-stage0/03-qemu-labs/tools/memory.c.obj" kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj bsp/CMakeFiles/bsp.dir/start.S.obj bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj bsp/CMakeFiles/bsp.dir/print.c.obj bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj bsp/CMakeFiles/bsp.dir/prt_vector.S.obj bsp/CMakeFiles/bsp.dir/prt_exc.c.obj bsp/CMakeFiles/bsp.dir/hwi_init.c.obj bsp/CMakeFiles/bsp.dir/timer.c.obj kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj kernel/task/CMakeFiles/task.dir/prt_task.c.obj kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj -o miniEuler.elf 
+/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/bin/ld: warning: miniEuler.elf has a LOAD segment with RWX permissions
+/usr/bin/aarch64-linux-gnu-objcopy -O binary /tmp/os-stage0/03-qemu-labs/out/lab7c/miniEuler.elf /tmp/os-stage0/03-qemu-labs/out/lab7c/miniEuler.bin
+gmake[2]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+[100%] Built target miniEuler.elf
+gmake[1]: Leaving directory '/tmp/os-stage0/03-qemu-labs/out/lab7c'
+/usr/bin/cmake -E cmake_progress_start /tmp/os-stage0/03-qemu-labs/out/lab7c/CMakeFiles 0
+

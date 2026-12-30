@@ -1,0 +1,6 @@
+miniEuler # topxxx
+PID		Priority	Stack Size
+1		63		4096
+0		9		4096
+Total 2 tasks
+miniEuler # 

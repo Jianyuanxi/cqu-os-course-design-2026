@@ -1,0 +1,20 @@
+\clearpage
+\section{串口中断与 Shell（lab10）}
+\subsection{字符接收与命令派发}
+追踪 PL011 触发 33 号中断、字符入队、信号量通知以及 Shell 任务取字符的过程。先用 02 做短命令对照，再用 03 执行下列命令。
+\begin{lstlisting}
+python3 tools/check.py 10 10c
+bash tools/qemu.sh out/lab10/miniEuler.elf
+\end{lstlisting}
+\subsection{交互与边界测试}
+\shot{10}{Shell 命令、边界处理与满队列恢复}{拼接常规交互和 10c 的错误恢复记录，标注各自的源码包编号。}
+\begin{records}{测试项目}{输入及条件}{实际响应与解释}
+前缀匹配 & 02、03 输入 topxxx & \fillin{分别记录响应}\\
+常规命令 & top、间隔执行 tick & \fillin{任务信息与读数}\\
+编辑与换行 & 退格、CR、LF、CRLF & \fillin{回显与提示符}\\
+单行长度 & 分批发送 271、272 字节 & \fillin{接受或拒绝}\\
+满队列 & 10c 发送 300 字节 & \fillin{丢弃数和恢复结果}\\
+\end{records}
+\subsection{结果分析}
+\guide{10c 暂停消费以制造队列满载，只用于自动对照。请区分单行长度与未消费字符数，并核对 ShellTask 处 SCTLR 的 M 位。}
+\par\fillin{说明 top 展示的范围、两次 tick 可能相同的原因，以及发生丢字节后如何重新同步。}
