@@ -27,6 +27,8 @@
 
 ## 阶段 1：自主优化（`labs/s11-opt/` + `evidence/s11-opt/` + `05b-opt.tex` + `S11.png`）
 
+**三 Agent 模式**按[开工必读](../s11/开工必读.md)拆分下方第 1～3 项。C 独占初始化和正式验收，A 负责定时器，B 负责 Shell。第 4 项、阶段 0 和阶段 2 均不在此次分工内。
+
 1. **搭建独立可复现的 `labs/s11-opt/`（防误跑原版）**：
    - 复制 `labs/03-qemu-labs/` 下的 `tools/`（含 `check.py`、`qemu.sh`、`virt.cmake`、`memory.c`）、`lab5/`、`lab10/` 到 `labs/s11-opt/`，**严禁调用原版 `03-qemu-labs/tools/check.py`**（原版会 `os.chdir` 切回原版目录）；
    - 所有验证日志中必须记录实际构建的源码路径与 ELF SHA-256 哈希。
