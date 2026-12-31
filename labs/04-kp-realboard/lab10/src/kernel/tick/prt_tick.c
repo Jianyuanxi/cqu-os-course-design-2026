@@ -5,7 +5,7 @@
 #include "os_cpu_armv8.h"
 #include "cpu_config.h"
 
-extern U64 g_timerFrequency;
+#include "s11_tick.h"
 extern volatile U32 g_wdgBiteActive;
 
 /* Tick计数 */
@@ -27,18 +27,7 @@ OS_SEC_TEXT void OsTickDispatcher(void)
         *(volatile U32 *)(uintptr_t)WDG_REFRESH_BASE = 0U;
     }
 
-    U32 cfgMask = 0x0;
-    U64 cycle = g_timerFrequency / OS_TICK_PER_SECOND;
-    OS_EMBED_ASM("MSR CNTP_TVAL_EL0, %0" : : "r"(cycle) : "memory", "cc"); //设置中断周期
-
-    OS_EMBED_ASM("MSR CNTP_CTL_EL0, %0" : : "r"(cfgMask) : "memory");
-    PRT_ISB();
-    OS_EMBED_ASM("MSR CNTP_TVAL_EL0, %0" : : "r"(cycle) : "memory", "cc");
-
-    cfgMask = 0x1;
-    OS_EMBED_ASM("MSR CNTP_CTL_EL0, %0" : : "r"(cfgMask) : "memory");
-    PRT_ISB();
-
+    CoreTimerRearm();
 }
 
 /*

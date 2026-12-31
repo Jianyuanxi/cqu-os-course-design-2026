@@ -79,7 +79,8 @@ def main():
     out = pack(tpl, raw)
     with open(args.output, "wb") as f:
         f.write(out)
-    print(f"Packed {args.input} ({len(raw)} B) -> {args.output} ({len(out)} B, {len(out)//512} sectors)")
+    print(f"Packed {args.input} ({len(raw)} B) -> {args.output} ({len(out)} B, "
+          f"{(len(out) + 511)//512} sectors including any partial sector)")
 
 
 if __name__ == "__main__":

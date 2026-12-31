@@ -52,7 +52,7 @@ S32 main(void)
     PRT_Printf("\n[OrangePi KunPeng Pro / Ascend 310B real hardware boot OK!]\n");
     PRT_Printf("UART0=0x%x (IRQ %u), GICD=0x%lx, Timer=%lu Hz\n",
                UART_BASE_ADDR, UART_INT_NUM, (unsigned long)OS_GIC_BASE_ADDR, (unsigned long)g_timerFrequency);
-    PRT_Printf("Type 'help' for commands (top, tick, hwinfo, bench, wdg, reboot).\n");
+    PRT_Printf("Type 'help' for commands (top, tick, tstat, hwinfo, bench, wdg, reboot).\n");
 
     // PRT_Printf("ctr-a h: print help of qemu emulator. ctr-a x: quit emulator.\n\n");
 
