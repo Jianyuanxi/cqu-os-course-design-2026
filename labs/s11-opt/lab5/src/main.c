@@ -1,21 +1,13 @@
 #include "prt_typedef.h"
-#include "prt_tick.h"
+#include "s11_tick.h"
 #include "cpu_config.h"
 #include "prt_gic_external.h"
 
 extern U32 PRT_Printf(const char *format, ...);
 extern U32 PRT_UartInit(void);
-extern void CoreTimerInit(void);
 extern U32 OsHwiInit(void);
 
 #include "prt_config.h"
-extern U64 g_timerFrequency;
-static U64 counter(void)
-{
-    U64 v;
-    asm volatile("isb; mrs %0, cntpct_el0" : "=r"(v) :: "memory");
-    return v;
-}
 
 S32 main(void)
 {
@@ -43,14 +35,19 @@ S32 main(void)
 
     PRT_Printf("rate=%u freq=%lu\n", (unsigned)OS_TICK_PER_SECOND,
                (unsigned long)g_timerFrequency);
-    U64 start = counter();
-    U64 first = PRT_TickGetCount();
+    struct S11Sample first, last;
+    S11ReadSample(&first);
     for (unsigned i = 1; i <= 10; ++i) {
-        while (counter() - start < i * g_timerFrequency / 20) {}
-        U64 elapsed = counter() - start;
-        U64 ticks = PRT_TickGetCount() - first;
+        while (S11Counter() - first.counter < i * g_timerFrequency / 20) {}
+        S11ReadSample(&last);
         PRT_Printf("sample=%u cycles=%lu ticks=%lu\n", i,
-                   (unsigned long)elapsed, (unsigned long)ticks);
+                   (unsigned long)(last.counter - first.counter),
+                   (unsigned long)(last.ticks - first.ticks));
     }
+    PRT_Printf("s11 mode=%s delay=%u missed=%lu events=%lu injected=%lu\n",
+               S11_CVAL ? "CVAL" : "TVAL", (unsigned)S11_DELAY,
+               (unsigned long)(last.missed - first.missed),
+               (unsigned long)(last.events - first.events),
+               (unsigned long)(last.injected - first.injected));
     for (;;) asm volatile("wfi");
 }

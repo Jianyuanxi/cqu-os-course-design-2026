@@ -13,6 +13,10 @@ if(CONTROL)
     add_compile_definitions(OS_TICK_PER_SECOND=500)
 endif()
 
+option(S11_CVAL "Use absolute physical timer deadlines" ON)
+option(S11_DELAY "Inject a three-period delay every 50 timer IRQs" OFF)
+add_compile_definitions(S11_CVAL=$<BOOL:${S11_CVAL}> S11_DELAY=$<BOOL:${S11_DELAY}>)
+
 add_subdirectory(bsp) # 包含子文件夹的内容
 add_subdirectory(kernel)
 
