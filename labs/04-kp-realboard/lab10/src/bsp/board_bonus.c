@@ -45,6 +45,7 @@ void OsBoardHelp(void)
     UartPrintf("\nCommands:\n");
     UartPrintf("  top       - list kernel tasks (lab10 core)\n");
     UartPrintf("  tick      - show 1000 Hz OS tick counter (lab10 core)\n");
+    UartPrintf("  tstat     - show CVAL clock accuracy, skipped ticks and UART drops\n");
     UartPrintf("  hwinfo    - inspect real Ascend 310B silicon, GICv3 & EL3 PSCI firmware\n");
     UartPrintf("  bench     - bare-metal ALU / RAM / timer benchmark (compare vs QEMU)\n");
     UartPrintf("  wdg       - inspect real SBSA Generic Watchdog registers\n");
