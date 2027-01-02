@@ -1,0 +1,37 @@
+\section{KunPeng Pro 真机部署与验证}
+\subsection{板级构建与连接}
+真机工程位于 \code{labs/04-kp-realboard/}，链接入口为 \code{0x29000000}。交叉编译生成 ELF 与裸 BIN，再由 \code{pack_310b_image.py} 封装为 \code{miniEuler_310b.img}。离线镜像布局及校验由 \code{verify_image.py} 核对\cite{board}。
+《第2组-miniEuler展示.mp4》00:00 的主机终端显示版本 \code{a17b2ef}、镜像长度 175360 字节及完整 SHA-256，与 \code{labs/04-kp-realboard/README.md} 的离线构建记录一致。画面未展示板端回读校验，无法据此确认写入后逐字节一致。
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth]{images/board-image-id.png}
+\captionof{figure}{板级镜像长度与主机校验值}\label{fig:board-image-id}
+\small KunPeng Pro／Ascend 310B，miniEuler \code{a17b2ef}。来源为成片 00:00 的主机终端。
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.62\linewidth]{images/board-connection.jpg}
+\captionof{figure}{本组开发板与接线实物照片}\label{fig:board-connection}
+\small KunPeng Pro／Ascend 310B。接线照片见 \code{report/images/board-connection.jpg}。
+\end{minipage}
+\end{center}
+
+\subsection{启动与硬件枚举}
+以下截图的板型均为 KunPeng Pro／Ascend 310B，版本均为 miniEuler \code{a17b2ef}，来源为《第2组-miniEuler展示.mp4》。
+\boardframe{S12}{启动信息与 Shell 命令列表}{启动后输入 \code{help}，成片 00:13。}{fig:board-help}
+启动横幅列出 UART0 的 IRQ 201 和物理定时器频率。输入 \code{help} 可列出任务、时钟及板级诊断命令。
+\boardframe{S13}{硬件信息、就绪任务与 Tick 读数}{依次输入 \code{hwinfo}、\code{top}、\code{tick}，成片 03:45。}{fig:board-basic}
+\code{hwinfo} 显示当前处于 EL1、MMU 关闭，板端运行 GICv3 与 BL31 PSCI v1.1。CPU0 为 ON，其余三核为 OFF。\code{top} 列出两个任务，优先级为 63 与 9，栈各 4096 字节。四次 \code{tick} 依次为 29197、32006、39921、41150。
+
+\subsection{计时、解析与板级诊断}
+\boardframe{board-stats-detail}{CVAL 定时统计与 Shell 命令匹配验证}{两次输入 \code{tstat}，接着输入 \code{tstatx} 和 \code{top}，成片 04:12。}{fig:board-stats}
+两次 \code{tstat} 的计数器频率均为 48000000 Hz，目标均为 1000 Hz。两次累计计数周期为 2343760868 和 2558540327，累计逻辑 Tick 为 48828 和 53302。板端自定时器初始化以来的累计平均频率分别为 999.99 Hz 和 999.98 Hz，\code{missed}、\code{events} 和 \code{dropped} 均为 0。仅取两次查询之间的增量，4474 个 Tick 对应 214779459 个计数周期，折合 999.87 Hz。区间频率只覆盖两次查询之间的约 4.47 秒。输入 \code{tstatx} 得到未知命令提示，随后 \code{top} 仍显示两项任务。
+
+\boardframe{S14}{板级微基准与看门狗初始状态}{输入 \code{bench} 和 \code{wdg}，成片 04:32。}{fig:board-bench}
+单次 \code{bench} 得到 ALU 500 万轮 1999015 $\mu$s、RAM 8 MiB 读写 629642 $\mu$s、100 个 OS Tick 99999 $\mu$s。100 个 Tick 的读数比理论值小 1 $\mu$s，两者均依赖板上计数器。ALU 和 RAM 数值仅对应这次微基准及其测试条件。
+
+\subsection{看门狗复位与恢复}
+\code{wdg} 首次查询时 WCS 为零。成片约 04:36 可见执行 \code{wdg bite} 及第一级超时。相对命令触发时刻，约 1.5 秒时 WS0 置位，约 3 秒时 WS1 也置位，随后出现启动日志。成片 04:44 再次出现 miniEuler 横幅与 Shell 提示符。
+\boardframe{board-wdg-trigger}{看门狗两级超时与复位后的启动日志}{输入 \code{wdg bite}，成片 04:38。}{fig:board-wdg}
+\boardframe{board-wdg-reboot}{看门狗复位后恢复 miniEuler 交互}{同一次复位，成片 04:44。}{fig:board-reboot}

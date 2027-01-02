@@ -2,11 +2,15 @@
 \phantomsection
 \addcontentsline{toc}{chapter}{参考文献}
 \begin{thebibliography}{99}
-\setlength{\itemsep}{10pt}
-\bibitem{course}\fillin{实际使用的课程源码包名称、版本、相关模块及日期}
-\bibitem{arch}\fillin{体系结构手册的机构、题名、版本和引用章节}
-\bibitem{platform}\fillin{虚拟平台或设备资料的机构、题名、网址和访问日期}
-\bibitem{tools}\fillin{编译、链接或调试工具手册的题名、版本及章节}
-\bibitem{book}\fillin{实际查阅的教材、论文或其他资料的完整书目信息}
+\setlength{\itemsep}{8pt}
+\bibitem{course} 重庆大学计算机学院．从零开始构建操作系统·实验指导书．2026 年操作系统课程大作业，第 2--6 节．
+\bibitem{repository} 重庆大学操作系统课程大作业第 2 组．miniEuler / UniProton 课程实现与实验记录，提交 \code{a17b2ef}．\url{https://github.com/Jianyuanxi/cqu-os-course-design-2026}
+\bibitem{platform} QEMU Project．\textit{Arm Virtual Machine (virt)}．支持的 CPU、GIC 与平台资源．\url{https://www.qemu.org/docs/master/system/arm/virt.html}
+\bibitem{arch} Arm Ltd．Arm Architecture Reference Manual for A-profile Architecture，DDI 0487．异常模型、地址转换及通用定时器．\url{https://developer.arm.com/documentation/ddi0487/latest}
+\bibitem{board} 重庆大学计算机学院．操作系统课程大作业真机上板指南．另参见深圳市迅龙软件有限公司《Orange Pi KunPeng Pro 用户手册》v0.4，串口调试部分．
+\bibitem{gic} Arm Ltd．\textit{Arm Generic Interrupt Controller Architecture Specification}，IHI 0069．中断类型、应答及结束处理．\url{https://developer.arm.com/documentation/ihi0069/latest}
+\bibitem{tools} GNU Binutils．\textit{Using LD}，\textit{Setting the Entry Point}．\url{https://sourceware.org/binutils/docs/ld/Entry-Point.html}
+\bibitem{gdb} Free Software Foundation．\textit{Debugging with GDB}，\textit{Connecting to a Remote Target}．\url{https://sourceware.org/gdb/current/onlinedocs/gdb.html/Connecting.html}
+\bibitem{pl011} Arm Ltd．\textit{PrimeCell UART (PL011) Technical Reference Manual}，DDI 0183．UARTDR、UARTFR 与 FIFO 状态．\url{https://developer.arm.com/documentation/ddi0183/latest}
+\bibitem{book}Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau．\textit{Operating Systems: Three Easy Pieces}．第 7 章 CPU Scheduling，第 31 章 Semaphores．\url{https://pages.cs.wisc.edu/~remzi/OSTEP/}
 \end{thebibliography}
-\guide{请列出至少 5 篇实际查阅的资料，在正文对应位置使用 \texttt{\string\cite\{course\}} 等命令引用。请将示例项目替换为本组资料。}

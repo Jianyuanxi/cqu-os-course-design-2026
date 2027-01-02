@@ -14,10 +14,14 @@
 \node[anchor=north] at ([yshift=-273bp]top)
   {\includegraphics[width=52.8mm]{images/cqu-emblem.png}};
 \begin{scope}[font=\songti\fontsize{15bp}{21bp}\selectfont]
-\node[anchor=west] at ([xshift=-189bp,yshift=-475bp]top) {小组编号：};
-\node[anchor=west] at ([xshift=-96bp,yshift=-475bp]top) {\GroupNumber};
-\node[anchor=west] at ([xshift=-189bp,yshift=-513bp]top) {小组成员：};
-\node[anchor=west,text width=288bp] at ([xshift=-96bp,yshift=-513bp]top) {\GroupMembers};
+\node[anchor=base west] at ([xshift=-189bp,yshift=-480bp]top) {小组编号：};
+\node[anchor=base west] at ([xshift=-96bp,yshift=-480bp]top) {\GroupNumber};
+\node[anchor=base west] at ([xshift=-189bp,yshift=-512bp]top) {小组成员：};
+\node[anchor=base west] at ([xshift=-96bp,yshift=-512bp]top) {%
+  \renewcommand{\arraystretch}{1}%
+  \begin{tabular}[t]{@{}l@{}}
+    \GroupMembers
+  \end{tabular}};
 \draw[line width=.85bp] ([xshift=-195bp,yshift=-612bp]top) rectangle
   ([xshift=195bp,yshift=-696bp]top);
 \draw[line width=.85bp] ([xshift=-195bp,yshift=-654bp]top)--([xshift=195bp,yshift=-654bp]top);

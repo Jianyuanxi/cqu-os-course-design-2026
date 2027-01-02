@@ -1,0 +1,32 @@
+\chapter{问题解决}
+\section{故障现象与定位}
+\begin{records}{步骤}{本组操作或记录}{判断依据}
+观察 & 02 输入 \code{topxxx} 后显示 \code{Total 2 tasks} & 无效短命令被当作 \code{top} 执行 \\
+最小复现 & 两版本同用 QEMU virt，发送同一串口字节 \code{topxxx} 加 CR & 两边均正常启动、回显并返回提示符 \\
+定位 & 02 的 \code{kernel/shell/shmsg.c} 中，CR 到来后只核对开头三个字符 & \code{top} 分支未检验命令长度 \\
+回归 & 03 要求命令长度和内容均匹配。相同输入报 \code{unknown command}，合法 \code{top} 正常 & 串口、IRQ 与任务调度均能工作，差异出在解析条件 \\
+\end{records}
+输入 \code{topxxx} 的前 3 个字符已满足 02 的分支条件，多出的字符没有参与判断。03 在图~\ref{fig:src-shell} 第 42 行增加长度为 3 的条件，合法 \code{top} 进入同一任务显示函数，而长前缀输入走未知命令分支。原始对照保存在 \code{evidence/02-prefix/}。整行匹配和缓冲区满载保护来自课程 03 版。本组将相同的精确匹配原则用于新增诊断命令，实机的 \code{tstatx} 回归见图~\ref{fig:board-stats}。
+
+\section{本组优化与创新}
+\subsection{从相对重装到绝对比较时刻}
+在 \code{labs/s11-opt/} 中，主要改动位于 lab5、lab10 的 \code{bsp/timer.c} 和 Tick 分发路径，Shell 诊断改动位于 \code{kernel/shell/shmsg.c}。TVAL 每次从当前处理时刻重新倒数，延迟随重装积累。CVAL 在初始化时记录首个目标计数 $D$，随后以固定周期 $P=F/f_{\mathrm{target}}$ 沿初始相位推进。若候选目标 $D+P$ 已到期，取
+\[
+k=\left\lfloor\frac{\mathrm{now}-(D+P)}{P}\right\rfloor+1
+\]
+并写入 $D+P+kP$，使下次目标严格晚于当前计数。每次 IRQ 仍只累加一个逻辑 Tick。额外记录跳过周期总数 \code{missed} 和发生跳过的中断次数 \code{events}，因此可观察重新对齐相位时放弃了多少逻辑时间。新路径需额外读取计数器和维护统计，跨周期时另有除法。
+\sourceframe{C11}{S11 的过期槽位计算以及 CVAL／TVAL 重装分支}{fig:src-cval}
+图~\ref{fig:src-cval} 的高亮展示实际实现。若当前候选刚好等于 \code{now}，该槽也计入跳过量，从而选中严格晚于当前计数的目标。一次 IRQ 可越过多个槽，因此 \code{missed} 与 \code{events} 分别按跳过量和事件次数累加。在 1000 Hz 注入负载下，平均每次跳过事件约跨过 $273/93=2.94$ 个槽，符合每第 50 个 Tick 注入约三个周期延迟的设置。
+
+\subsection{控制变量与复算}
+本节统计报告编写期间独立完成的 S11 复测批次 \code{20270101T073540Z}。实验环境为 WSL2、Ubuntu 22.04.5、AArch64 GCC 11.4.0 和 QEMU 6.2.0，虚拟机使用单核 Cortex-A53。复测源码与提交 \code{a17b2ef} 的 S11 工程一致。原始串口、构建配置、环境清单与复算脚本见 \code{report/evidence/s11/}。在同样的虚拟机及约 0.5 s 的计数器窗口中，交替运行 TVAL 和 CVAL，两种目标频率各有常规及延迟注入两种负载。延迟组每第 50 次实际中断忙等三个理论周期。各组分别独立启动 QEMU 10 次，每次取十个累计样本中的末次。设 $\Delta N$ 为 Tick 增量，$\Delta C$ 为计数周期增量，$F$ 为 CNTFRQ，$f_0$ 为目标频率，每轮先计算
+\[
+f=\frac{\Delta N F}{\Delta C},\qquad
+e=\frac{f-f_0}{f_0}\times 100\%,\qquad
+d=\left(\frac{\Delta C}{F}-\frac{\Delta N}{f_0}\right)\times 1000~\mathrm{ms}.
+\]
+漂移 $d$ 为正表示逻辑时间落后。按组汇总频率均值和样本标准差，误差图的误差线按 $100 s_f/f_0$ 换算为百分点。
+\input{sections/05-opt-results}
+
+\subsection{Shell 诊断}
+\code{help} 输出命令清单。\code{tstat} 在短暂关中断的区间内读取物理计数、逻辑 Tick 和跳槽统计，用累计计数计算频率和相对偏差，并显示 UART 累计丢弃数。板级工程使用同一方法。图~\ref{fig:board-stats} 的两次读数为同一次开机内的累计快照。仿真中 lab5／5c、lab10／10c 四项回归和 S11 Shell 专测均通过，日志见 \code{report/evidence/s11}。

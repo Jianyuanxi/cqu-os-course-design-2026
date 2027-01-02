@@ -1,31 +1,43 @@
-\clearpage
+\section{系统总体架构}
+\subsection{模块划分与源文件组织}
+\begin{records}{功能}{实验目录下的路径}{关键职责}
+启动与链接 & \code{src/bsp/start.S}、\code{aarch64-kp.ld} & ELF 入口、异常级、栈和 BSS \\
+异常与中断 & \code{src/bsp/prt_vector.S}、\code{prt_exc.c} & 保存寄存器现场、识别 SVC 和 IRQ \\
+调度与同步 & \code{src/kernel/task}、\code{sched}、\code{sem} & 上下文、就绪队列、信号量等待链 \\
+地址转换 & lab8 的 \code{src/bsp/mmu.c} & 建立分级页表并配置 EL1 \\
+串口交互 & \code{src/bsp/pl011.c}、\code{src/kernel/shell/shmsg.c} & FIFO、环形队列、编辑与命令派发 \\
+\end{records}
+
 \subsection{主要函数调用关系}
-请从初始化和中断进入两条路径阅读代码。图中上排表示启动和首次调度，下排表示 UART 中断唤醒等待任务的过程。实线表示执行步骤，虚线表示中断进入，双线表示调度和上下文恢复。
 \begin{center}
-\begin{tikzpicture}[node distance=9mm and 10mm,
- box/.style={draw,minimum height=10mm,text width=38mm,align=center,font=\small},
- execflow/.style={-{Stealth[length=2mm]},semithick}]
-\node[box] (a) {复位入口与栈};
-\node[box,right=of a] (b) {平台和内核初始化};
-\node[box,right=of b] (c) {创建任务并就绪};
-\node[box,below=of a] (d) {PL011 接收字符};
-\node[box,below=of b] (e) {异常向量与分发};
-\node[box,below=of c] (f) {入队并发布信号量};
-\node[box,below=of e] (g) {选择并恢复任务};
-\node[box,below=of f] (h) {Shell 消费字符};
-\draw[execflow] (a)--(b);\draw[execflow] (b)--(c);
-\draw[execflow,dashed] (d)--node[above,font=\scriptsize]{IRQ}(e);
-\draw[execflow] (e)--(f);
-\draw[execflow,double] (f.south west)--(g.north east);
-\draw[execflow,double] (g)--(h);
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[node distance=8mm and 8mm,
+ b/.style={draw=black!55,fill=blue!4,rounded corners=2pt,text width=34mm,align=center,minimum height=13mm,font=\small},
+ a/.style={-{Stealth[length=2mm]},semithick}]
+\node[b] (start) {复位与入口\\\texttt{start.S}};
+\node[b,right=of start] (main) {初始化 GIC、任务、\\信号量和串口};
+\node[b,right=of main] (sched) {创建 Shell 和 Idle\\\texttt{OsActivate}};
+\node[b,below=of start] (uart) {PL011 接收 FIFO\\QEMU IRQ 33};
+\node[b,below=of main] (irq) {向量保存现场\\\texttt{OsHwiDispatch}};
+\node[b,below=of sched] (rx) {\texttt{OsUartRxHandle}\\字符入队并 Post};
+\node[b,below=of irq] (shell) {\texttt{ShellTask}\\Pend 后取字符};
+\node[b,right=of shell] (line) {编辑行缓冲\\整行匹配与回显};
+\draw[a] (start)--(main); \draw[a] (main)--(sched);
+\draw[a,dashed] (uart)--(irq); \draw[a] (irq)--(rx);
+\draw[a] (rx.south west)--(shell.north east);
+\draw[a] (shell)--(line);
 \end{tikzpicture}
-\captionof{figure}{启动与串口中断处理的主要步骤}
+\captionof{figure}{lab10 启动、UART 中断与 Shell 消费路径}\label{fig:arch}
+\end{minipage}
 \end{center}
-\par\fillin{补充本组的关键函数及调用条件，说明任务阻塞时和收到字符后分别由谁执行。}
+
 \section{系统设计思路}
 \subsection{任务管理与同步}
-任务创建、进入就绪队列和实际执行是三个不同的观察点。请从初始栈现场、任务优先级和信号量初值出发，分别预测 lab6 和 lab7 的输出顺序。
-\par\fillin{说明任务在什么条件下被移出就绪队列，何时可以重新参与调度。}
+三个边界共同约束系统行为。复位与异常入口由汇编建立可恢复的寄存器现场，BSP 把硬件事件转换为 IRQ 服务，内核再把串口通知转为任务就绪事件。字符数据保存在环形队列中，信号量负责通知可读事件。Shell 以完整输入行为单位执行命令，硬件处理函数以 FIFO 中的单个字符为单位工作。应用层命令执行、打印和退格都在任务上下文中完成。
+
+创建任务时分配并预置栈现场，恢复任务后才加入就绪队列。优先级数字越小越先被选择。Shell 无字符时通过 \code{PRT_SemPend} 等待，Idle 可运行。IRQ 中入队并 \code{PRT_SemPost} 后，等待者恢复就绪，退出中断时参与调度。
+
 \subsection{中断与地址空间}
-同一段输出代码在不同镜像中可能使用不同的地址转换状态。请对照 lab8 和 lab10 的启动汇编，检查 MMU 初始化调用，并在各自的观察点读取控制寄存器。
-\par\fillin{说明地址布局、设备属性和中断号如何影响驱动访问。}
+QEMU 的 GICD、GICR、PL011 分别位于 \code{0x08000000}、\code{0x080a0000}、\code{0x09000000}，物理定时器和串口使用 INTID 30、33\cite{platform}。lab8 按普通内存和设备内存设置不同属性，确保访问设备寄存器时采用设备内存语义\cite{arch}。真机 UART0 为 \code{0xc4010000}，IRQ 为 201，GICD 为 \code{0xd0000000}，物理计数器为 48 MHz，采用板级配置和独立镜像\cite{board}。
+
+GICv3 将定时器分配为 PPI、串口分配为 SPI。lab10 的 \code{OsHwiDispatch} 先通过 \code{OsHwiNumGet} 应答中断，再按编号进入定时器或串口处理，最后调用 \code{OsHwiClear} 完成处理。板级移植须同时核对 INTID、使能寄存器和 MMIO 基址\cite{gic}。

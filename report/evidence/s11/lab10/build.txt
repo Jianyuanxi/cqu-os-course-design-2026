@@ -1,0 +1,146 @@
+cmake -S lab10/src -B out/lab10 -DCONTROL=OFF
+-- The C compiler identification is GNU 11.4.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/aarch64-linux-gnu-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/aarch64-linux-gnu-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/s11-c-cdm3p0gt/out/lab10
+cmake --build out/lab10 --parallel 6 --verbose
+/usr/bin/cmake -S/tmp/s11-c-cdm3p0gt/lab10/src -B/tmp/s11-c-cdm3p0gt/out/lab10 --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /tmp/s11-c-cdm3p0gt/out/lab10/CMakeFiles /tmp/s11-c-cdm3p0gt/out/lab10//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/gmake  -f kernel/shell/CMakeFiles/shell.dir/build.make kernel/shell/CMakeFiles/shell.dir/depend
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/depend
+/usr/bin/gmake  -f kernel/tick/CMakeFiles/tick.dir/build.make kernel/tick/CMakeFiles/tick.dir/depend
+/usr/bin/gmake  -f kernel/task/CMakeFiles/task.dir/build.make kernel/task/CMakeFiles/task.dir/depend
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/lab10/src/kernel/shell /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10/kernel/shell /tmp/s11-c-cdm3p0gt/out/lab10/kernel/shell/CMakeFiles/shell.dir/DependInfo.cmake --color=
+/usr/bin/gmake  -f kernel/sched/CMakeFiles/sched.dir/build.make kernel/sched/CMakeFiles/sched.dir/depend
+/usr/bin/gmake  -f kernel/sys/CMakeFiles/sys.dir/build.make kernel/sys/CMakeFiles/sys.dir/depend
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/lab10/src/bsp /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10/bsp /tmp/s11-c-cdm3p0gt/out/lab10/bsp/CMakeFiles/bsp.dir/DependInfo.cmake --color=
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/lab10/src/kernel/tick /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10/kernel/tick /tmp/s11-c-cdm3p0gt/out/lab10/kernel/tick/CMakeFiles/tick.dir/DependInfo.cmake --color=
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/lab10/src/kernel/task /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10/kernel/task /tmp/s11-c-cdm3p0gt/out/lab10/kernel/task/CMakeFiles/task.dir/DependInfo.cmake --color=
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/lab10/src/kernel/sched /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sched /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sched/CMakeFiles/sched.dir/DependInfo.cmake --color=
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/lab10/src/kernel/sys /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sys /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sys/CMakeFiles/sys.dir/DependInfo.cmake --color=
+Dependee "/tmp/s11-c-cdm3p0gt/out/lab10/bsp/CMakeFiles/bsp.dir/DependInfo.cmake" is newer than depender "/tmp/s11-c-cdm3p0gt/out/lab10/bsp/CMakeFiles/bsp.dir/depend.internal".
+Dependee "/tmp/s11-c-cdm3p0gt/out/lab10/bsp/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/tmp/s11-c-cdm3p0gt/out/lab10/bsp/CMakeFiles/bsp.dir/depend.internal".
+Scanning dependencies of target bsp
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/gmake  -f kernel/tick/CMakeFiles/tick.dir/build.make kernel/tick/CMakeFiles/tick.dir/build
+/usr/bin/gmake  -f kernel/shell/CMakeFiles/shell.dir/build.make kernel/shell/CMakeFiles/shell.dir/build
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/gmake  -f bsp/CMakeFiles/bsp.dir/build.make bsp/CMakeFiles/bsp.dir/build
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/gmake  -f kernel/sched/CMakeFiles/sched.dir/build.make kernel/sched/CMakeFiles/sched.dir/build
+/usr/bin/gmake  -f kernel/task/CMakeFiles/task.dir/build.make kernel/task/CMakeFiles/task.dir/build
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/gmake  -f kernel/sys/CMakeFiles/sys.dir/build.make kernel/sys/CMakeFiles/sys.dir/build
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+[ 12%] Building C object kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj
+[ 12%] Building C object kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+[ 12%] Building C object kernel/shell/CMakeFiles/shell.dir/shmsg.c.obj
+[ 24%] Building C object kernel/task/CMakeFiles/task.dir/prt_task.c.obj
+[ 24%] Building C object kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj
+[ 24%] Building ASM object bsp/CMakeFiles/bsp.dir/start.S.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/shell && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/shell/CMakeFiles/shell.dir/shmsg.c.obj -MF CMakeFiles/shell.dir/shmsg.c.obj.d -o CMakeFiles/shell.dir/shmsg.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/shell/shmsg.c
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sched && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj -MF CMakeFiles/sched.dir/prt_sched_single.c.obj.d -o CMakeFiles/sched.dir/prt_sched_single.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/sched/prt_sched_single.c
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/task && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/task/CMakeFiles/task.dir/prt_task.c.obj -MF CMakeFiles/task.dir/prt_task.c.obj.d -o CMakeFiles/task.dir/prt_task.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/task/prt_task.c
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -g -fno-pie -g -o CMakeFiles/bsp.dir/start.S.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/start.S
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sys && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj -MF CMakeFiles/sys.dir/prt_sys.c.obj.d -o CMakeFiles/sys.dir/prt_sys.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/sys/prt_sys.c
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/tick && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj -MF CMakeFiles/tick.dir/prt_tick.c.obj.d -o CMakeFiles/tick.dir/prt_tick.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/tick/prt_tick.c
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+[ 24%] Built target sys
+[ 28%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -g -fno-pie -g -o CMakeFiles/bsp.dir/prt_reset_vector.S.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/prt_reset_vector.S
+[ 28%] Built target tick
+[ 32%] Building C object bsp/CMakeFiles/bsp.dir/print.c.obj
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/print.c.obj -MF CMakeFiles/bsp.dir/print.c.obj.d -o CMakeFiles/bsp.dir/print.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/print.c
+[ 36%] Building C object bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+/usr/bin/gmake  -f kernel/hwi/CMakeFiles/hwi.dir/build.make kernel/hwi/CMakeFiles/hwi.dir/depend
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj -MF CMakeFiles/bsp.dir/vsnprintf_s.c.obj.d -o CMakeFiles/bsp.dir/vsnprintf_s.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/vsnprintf_s.c
+[ 36%] Built target sched
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/lab10/src/kernel/hwi /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10/kernel/hwi /tmp/s11-c-cdm3p0gt/out/lab10/kernel/hwi/CMakeFiles/hwi.dir/DependInfo.cmake --color=
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/gmake  -f kernel/hwi/CMakeFiles/hwi.dir/build.make kernel/hwi/CMakeFiles/hwi.dir/build
+[ 40%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -g -fno-pie -g -o CMakeFiles/bsp.dir/prt_vector.S.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/prt_vector.S
+[ 44%] Building C object kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/task && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj -MF CMakeFiles/task.dir/prt_task_init.c.obj.d -o CMakeFiles/task.dir/prt_task_init.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/task/prt_task_init.c
+[ 48%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/hwi && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj -MF CMakeFiles/hwi.dir/prt_gic_init.c.obj.d -o CMakeFiles/hwi.dir/prt_gic_init.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/hwi/prt_gic_init.c
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/gmake  -f kernel/sem/CMakeFiles/sem.dir/build.make kernel/sem/CMakeFiles/sem.dir/depend
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/lab10/src/kernel/sem /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sem /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sem/CMakeFiles/sem.dir/DependInfo.cmake --color=
+[ 52%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/hwi && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj -MF CMakeFiles/hwi.dir/prt_gicd_init.c.obj.d -o CMakeFiles/hwi.dir/prt_gicd_init.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/hwi/prt_gicd_init.c
+[ 52%] Built target shell
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/gmake  -f kernel/sem/CMakeFiles/sem.dir/build.make kernel/sem/CMakeFiles/sem.dir/build
+[ 56%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/hwi && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj -MF CMakeFiles/hwi.dir/prt_gicr_init.c.obj.d -o CMakeFiles/hwi.dir/prt_gicr_init.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/hwi/prt_gicr_init.c
+[ 60%] Building C object kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sem && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj -MF CMakeFiles/sem.dir/prt_sem.c.obj.d -o CMakeFiles/sem.dir/prt_sem.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/sem/prt_sem.c
+[ 64%] Building C object kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/kernel/sem && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj -MF CMakeFiles/sem.dir/prt_sem_init.c.obj.d -o CMakeFiles/sem.dir/prt_sem_init.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/kernel/sem/prt_sem_init.c
+[ 68%] Building C object bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/prt_exc.c.obj -MF CMakeFiles/bsp.dir/prt_exc.c.obj.d -o CMakeFiles/bsp.dir/prt_exc.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/prt_exc.c
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+[ 68%] Built target hwi
+[ 72%] Building C object bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/hwi_init.c.obj -MF CMakeFiles/bsp.dir/hwi_init.c.obj.d -o CMakeFiles/bsp.dir/hwi_init.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/hwi_init.c
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+[ 76%] Building C object bsp/CMakeFiles/bsp.dir/timer.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/timer.c.obj -MF CMakeFiles/bsp.dir/timer.c.obj.d -o CMakeFiles/bsp.dir/timer.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/timer.c
+[ 76%] Built target task
+[ 76%] Built target sem
+[ 80%] Building C object bsp/CMakeFiles/bsp.dir/mmu.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/mmu.c.obj -MF CMakeFiles/bsp.dir/mmu.c.obj.d -o CMakeFiles/bsp.dir/mmu.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/mmu.c
+[ 84%] Building ASM object bsp/CMakeFiles/bsp.dir/cache_asm.S.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -g -fno-pie -g -o CMakeFiles/bsp.dir/cache_asm.S.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/cache_asm.S
+[ 88%] Building C object bsp/CMakeFiles/bsp.dir/pl011.c.obj
+cd /tmp/s11-c-cdm3p0gt/out/lab10/bsp && /usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT bsp/CMakeFiles/bsp.dir/pl011.c.obj -MF CMakeFiles/bsp.dir/pl011.c.obj.d -o CMakeFiles/bsp.dir/pl011.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/bsp/pl011.c
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+[ 88%] Built target bsp
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/depend
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+cd /tmp/s11-c-cdm3p0gt/out/lab10 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/lab10/src /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10 /tmp/s11-c-cdm3p0gt/out/lab10/CMakeFiles/miniEuler.elf.dir/DependInfo.cmake --color=
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/gmake  -f CMakeFiles/miniEuler.elf.dir/build.make CMakeFiles/miniEuler.elf.dir/build
+gmake[2]: Entering directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+[ 96%] Building C object CMakeFiles/miniEuler.elf.dir/tmp/s11-c-cdm3p0gt/tools/memory.c.obj
+[ 96%] Building C object CMakeFiles/miniEuler.elf.dir/main.c.obj
+/usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT CMakeFiles/miniEuler.elf.dir/main.c.obj -MF CMakeFiles/miniEuler.elf.dir/main.c.obj.d -o CMakeFiles/miniEuler.elf.dir/main.c.obj -c /tmp/s11-c-cdm3p0gt/lab10/src/main.c
+/usr/bin/aarch64-linux-gnu-gcc  -I/tmp/s11-c-cdm3p0gt/lab10/src/include -I/tmp/s11-c-cdm3p0gt/lab10/src/bsp -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -MD -MT CMakeFiles/miniEuler.elf.dir/tmp/s11-c-cdm3p0gt/tools/memory.c.obj -MF CMakeFiles/miniEuler.elf.dir/tmp/s11-c-cdm3p0gt/tools/memory.c.obj.d -o CMakeFiles/miniEuler.elf.dir/tmp/s11-c-cdm3p0gt/tools/memory.c.obj -c /tmp/s11-c-cdm3p0gt/tools/memory.c
+[100%] Linking C executable miniEuler.elf
+/usr/bin/cmake -E cmake_link_script CMakeFiles/miniEuler.elf.dir/link.txt --verbose=1
+/usr/bin/aarch64-linux-gnu-gcc -Os -g -ffreestanding -fno-pie -fno-stack-protector -fno-strict-aliasing -mgeneral-regs-only -mno-outline-atomics -g -nostdlib -static -no-pie -Wl,--build-id=none,-Map,miniEuler.map -T"/tmp/s11-c-cdm3p0gt/lab10/src/aarch64-kp.ld" CMakeFiles/miniEuler.elf.dir/main.c.obj CMakeFiles/miniEuler.elf.dir/tmp/s11-c-cdm3p0gt/tools/memory.c.obj kernel/shell/CMakeFiles/shell.dir/shmsg.c.obj kernel/sem/CMakeFiles/sem.dir/prt_sem.c.obj kernel/sem/CMakeFiles/sem.dir/prt_sem_init.c.obj kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj bsp/CMakeFiles/bsp.dir/start.S.obj bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj bsp/CMakeFiles/bsp.dir/print.c.obj bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj bsp/CMakeFiles/bsp.dir/prt_vector.S.obj bsp/CMakeFiles/bsp.dir/prt_exc.c.obj bsp/CMakeFiles/bsp.dir/hwi_init.c.obj bsp/CMakeFiles/bsp.dir/timer.c.obj bsp/CMakeFiles/bsp.dir/mmu.c.obj bsp/CMakeFiles/bsp.dir/cache_asm.S.obj bsp/CMakeFiles/bsp.dir/pl011.c.obj kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj kernel/task/CMakeFiles/task.dir/prt_task.c.obj kernel/task/CMakeFiles/task.dir/prt_task_init.c.obj kernel/sched/CMakeFiles/sched.dir/prt_sched_single.c.obj kernel/sys/CMakeFiles/sys.dir/prt_sys.c.obj -o miniEuler.elf 
+/usr/bin/aarch64-linux-gnu-objcopy -O binary /tmp/s11-c-cdm3p0gt/out/lab10/miniEuler.elf /tmp/s11-c-cdm3p0gt/out/lab10/miniEuler.bin
+gmake[2]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+[100%] Built target miniEuler.elf
+gmake[1]: Leaving directory '/tmp/s11-c-cdm3p0gt/out/lab10'
+/usr/bin/cmake -E cmake_progress_start /tmp/s11-c-cdm3p0gt/out/lab10/CMakeFiles 0
