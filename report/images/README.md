@@ -1,18 +1,15 @@
-# 图片说明
+# 报告配图
 
-cqu-name.png 是重庆大学题字，cqu-emblem.png 是圆形校徽。两图直接提取自提供的往届报告封面，保留透明背景。请与模板一起上传。
-
-请在本目录按下列文件名保存本组截图，扩展名用小写。多张图可合并并标明对应输入。
-
-| 文件名 | 内容 |
+| 文件 | 来源 |
 |---|---|
-| S00.png | 构建环境与 ELF 文件头 |
-| S01.png | 启动、栈顶和本组标记 |
-| S02.png | 四种格式与长度统计 |
-| S04.png | 两种调用号和异常现场 |
-| S05.png | 5 与 5c 计时对照 |
-| S06.png | 6 与 6c 任务顺序 |
-| S07.png | 7 与 7c 信号量和返回码 |
-| S08.png | MMU 寄存器和四组地址转换 |
-| S10.png | Shell 交互、边界和满载恢复 |
-| S11.png | 本组自选改进对照 |
+| cqu-name.png、cqu-emblem.png | 课程模板的重庆大学题字和校徽 |
+| S00.png、S01.png、S02.png、S04.png、S05.png、S06.png、S07.png、S08.png、S10.png | 第 2 组基线日志摘录，图内标记具体日志 |
+| S11.pdf | 同环境 TVAL/CVAL 对照的实测统计 |
+| board-connection.jpg | 小组实物接线照片 |
+| board-image-id.png、S12.png、S13.png | 《第2组-miniEuler展示.mp4》00:00 主机校验、00:13 启动与 help、03:45 hwinfo/top/tick |
+| board-stats-detail.png、S14.png | 同一成片 04:12 的两次 tstat 与命令回归、04:32 的 bench/wdg |
+| board-wdg-trigger.png、board-wdg-reboot.png | 同一成片 04:38 的超时及复位记录、04:44 的启动与 Shell 恢复 |
+
+总体启动及串口数据流由 TikZ 绘制，源码位于 `sections/`。
+
+C01、C02、C04、C06、C07、C08、C10A、C10B 和 C11 为直接从提交 a17b2ef 的源文件截取的浏览器代码画面。各图保留原始行号与代码，着色标明文中讨论的语句，省略区间以分隔线标出。

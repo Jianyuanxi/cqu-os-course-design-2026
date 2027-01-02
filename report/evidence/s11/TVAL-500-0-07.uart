@@ -1,0 +1,19 @@
+            _       _ _____      _             _             _   _ _   _ _   _           
+  _ __ ___ (_)_ __ (_) ____|   _| | ___ _ __  | |__  _   _  | | | | \ | | | | | ___ _ __ 
+ | '_ ` _ \| | '_ \| |  _|| | | | |/ _ \ '__| | '_ \| | | | | |_| |  \| | | | |/ _ \ '__|
+ | | | | | | | | | | | |__| |_| | |  __/ |    | |_) | |_| | |  _  | |\  | |_| |  __/ |   
+ |_| |_| |_|_|_| |_|_|_____\__,_|_|\___|_|    |_.__/ \__, | |_| |_|_| \_|\___/ \___|_|   
+                                                     |___/                               
+rate=500 freq=62500000
+sample=1 cycles=3127351 ticks=23
+sample=2 cycles=6250322 ticks=46
+sample=3 cycles=9375307 ticks=69
+sample=4 cycles=12500279 ticks=92
+sample=5 cycles=15625233 ticks=115
+sample=6 cycles=18750305 ticks=138
+sample=7 cycles=21875350 ticks=161
+sample=8 cycles=25000395 ticks=184
+sample=9 cycles=28125298 ticks=207
+sample=10 cycles=31250302 ticks=230
+s11 mode=TVAL delay=0 missed=0 events=0 injected=0
+

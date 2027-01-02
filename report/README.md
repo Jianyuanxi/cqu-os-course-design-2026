@@ -1,9 +1,7 @@
 # 重庆大学操作系统课程大作业报告
 
-将完整压缩包上传 Overleaf，选择 main.tex 为主文件，使用 XeLaTeX 编译。也可以在本目录运行三次 xelatex main.tex，直至目录、图号和引用稳定。
+使用 XeLaTeX 编译 main.tex。可在本目录执行 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex`。Overleaf 上传本目录的源码、样式、字体及图片后，选择 main.tex 和 XeLaTeX。
 
-1. 在 config.tex 中填写组号、成员、日期、专业班级和授课教师。封面保留重庆大学题字、校徽、成绩与签字栏。
-2. 以 03-qemu-labs.zip 为主要实验版本。01 用于阅读，02 仅做移植和短命令对照。按实验指导书记录八个实验及 5c、6c、7c、10c 四个对照。
-3. 修改 sections 下对应章节。第 1 章写系统设计，第 2 章写实现，第 3 章写故障和本组改进，第 4 章写总结与分工。参考文献至少 5 篇，以实际查阅为准。
-4. 按 images/README.md 放入本组截图。S 编号对应指导书的材料编号，正文图号由 LaTeX 自动生成。请勿删除或改名 cqu-name.png 和 cqu-emblem.png。
-5. 定稿时把 config.tex 中的开关改为 \showguidancefalse，并逐项替换所有〔〕内容、空图框和参考文献。该开关只隐藏填写提示。
+报告中的材料路径相对于本仓库根目录。仿真基线见 `evidence/`，独立重建与 S11 独立批次见 `report/evidence/`，接线照片见 `report/images/board-connection.jpg`。板端演示材料为《第2组-miniEuler展示.mp4》，截图时码见第 2 章与 `images/README.md`。
+
+本报告源工程直接编译时不需要外部日志或视频，引用的图均已收录。

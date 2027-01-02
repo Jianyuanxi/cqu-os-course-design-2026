@@ -1,23 +1,30 @@
 \chapter{总结与收获}
 \section{完成情况}
-\begin{records}{阶段}{完成范围及结果}{证据与未完成项}
-\blankrow{启动与输出}
-\blankrow{异常与时钟}
-\blankrow{调度与同步}
-\blankrow{分页与交互}
-\blankrow{本组改进}
+\begin{records}{阶段}{结果}{核查材料}
+启动与打印 & 完成 lab1、lab2 和本组标记对照 & ELF、GDB、串口字节与 BIN 校验值 \\
+异常与时钟 & 完成 lab4、lab5／5c & SVC 断点和计数器采样 \\
+任务与同步 & 完成 lab6／6c、lab7／7c & 输出顺序、P/V 返回及复用探测 \\
+分页与交互 & 完成 lab8、lab10／10c & 转换正反例、13 个提示符及丢 29 字节后的恢复 \\
+本组扩展与实机 & S11 独立复测及真机交互、看门狗复位验证 & S11 仿真记录、物理连接照片、板端诊断截图 \\
 \end{records}
-\guide{填写本组完整运行时的通过数量和实际命中的断点。请区分已运行、仅阅读源码和未完成的内容。}
+第 2 组的基线记录涵盖八个主实验、四个对照和四个 GDB 断点。使用 WSL2 Ubuntu 22.04.5 从提交 \code{a17b2ef} 的 03 版源码独立重建，12 项检查通过并命中全部四个断点。复核命令和日志见 \code{report/evidence/recheck/}。第 3 章的 S11 独立复测共 80 轮，原始记录与统计结果见 \code{report/evidence/s11/}。
+
 \section{原理理解与实践收获}
-\par\fillin{选取一次与最初预测不同的现象，指出哪项日志或寄存器读数改变了原有判断。}
-\par\fillin{结合本组的具体修改说明还存在哪些限制，下一步如何验证。}
+信号量初值为零时，串口中 \code{P return=0} 出现在 \code{V return=0} 之前。结合任务 2 优先级更高以及 Post 恢复其就绪的代码，可知函数调用的进入和返回之间能够发生抢占。分页实验也必须读控制寄存器和 PAR 才能确认映射，单凭串口能输出无法区分 lab8 和 lab10 的 MMU 状态。时钟对照进一步区分了定时器相位与逻辑 Tick 累计值：绝对比较值可以重新对齐，但跳过的周期仍会造成逻辑时间落后。
+
 \section{小组分工与复核}
 \noindent 专业班级\quad\ClassName\qquad 授课教师\quad\InstructorName
-\begin{records}{成员姓名与学号}{承担任务}{可核查产出与复核人}
-\blankrow{\fillin{成员一}}
-\blankrow{\fillin{成员二}}
-\blankrow{\fillin{成员三}}
-\blankrow{\fillin{成员四}}
-\blankrow{\fillin{成员五}}
-\end{records}
-\guide{按实际人数增删表格行。建议由另一位组员在新目录解压并复跑，核对报告、源代码和视频中的实验条件。}
+
+\par\smallskip
+\noindent{\small
+\begin{tabularx}{\linewidth}{@{}P{.22\linewidth}P{.16\linewidth}Y P{.14\linewidth}@{}}
+\toprule 成员及学号 & 负责事项 & 主要成果 & 交叉复核 \\
+\midrule
+\GroupLeadName（20241212） & C 集成\newline 真机适配 & 集成配置、采样归档、板级镜像及适配记录 & 李旺盛 \\
+刘展硕（20241277） & 视频制作\newline \textbf{上板操作} & 实机操作、串口录制与演示成片 & 杨双瑞 \\
+李旺盛（20241158） & A 定时器 & TVAL／CVAL、延迟注入和跳槽统计 & \GroupLeadName \\
+杨双瑞（20244926） & B Shell & 命令实现、异常输入与恢复验证 & 刘展硕 \\
+汤英琦（20241280） & 报告与复核 & LaTeX、证据索引与复测核验 & 郑乐岩 \\
+郑乐岩（20241257） & 环境搭建\newline 基础实验 & 交叉编译与 QEMU 环境、实验记录 & 汤英琦 \\
+\bottomrule
+\end{tabularx}}

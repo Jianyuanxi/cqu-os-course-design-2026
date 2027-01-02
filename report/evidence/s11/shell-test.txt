@@ -1,0 +1,3 @@
+source=/tmp/s11-c-cdm3p0gt/lab10/src elf=/tmp/s11-c-cdm3p0gt/out/lab10/miniEuler.elf sha256=28c80f06cf8a3240bfe4725776c836397df6da62ce5e63dcad5387de7ddb3cd9
+qemu-system-aarch64: terminating on signal 15 from pid 1198 (/usr/bin/python3)
+PASS S11-B Shell

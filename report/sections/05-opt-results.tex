@@ -1,0 +1,28 @@
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth]{images/S11.pdf}
+\captionof{figure}{S11 独立复测的相对频率偏差（每组 10 轮，误差线单位为百分点）}\label{fig:S11}
+\end{minipage}
+\end{center}
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule 目标与负载 & 策略 & 均值 (Hz) & 标准差 (Hz) & 偏差 (\%) & 漂移 (ms) & 跳槽／事件 & 注入 \\
+\midrule
+1000 Hz，常规 & TVAL & 849.389 & 26.633 & -15.06109 & 75.306 & — & 0 \\
+1000 Hz，常规 & CVAL & 999.597 & 1.578 & -0.04033 & 0.202 & 2／2 & 0 \\
+1000 Hz，延迟 & TVAL & 819.380 & 10.955 & -18.06205 & 90.312 & — & 79 \\
+1000 Hz，延迟 & CVAL & 945.288 & 1.156 & -5.47125 & 27.360 & 273／93 & 90 \\
+500 Hz，常规 & TVAL & 452.594 & 11.548 & -9.48121 & 47.407 & — & 0 \\
+500 Hz，常规 & CVAL & 499.994 & 0.934 & -0.00115 & 0.006 & 1／1 & 0 \\
+500 Hz，延迟 & TVAL & 429.994 & 8.894 & -14.00120 & 70.007 & — & 40 \\
+500 Hz，延迟 & CVAL & 475.592 & 1.263 & -4.88156 & 24.408 & 122／41 & 40 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{S11 独立复测统计。漂移取均值，跳槽、事件和注入取总数。}\label{tab:s11-results}
+\end{minipage}
+\end{center}
+表~\ref{tab:s11-results} 的 80 轮均通过解析及一致性校验。常规 1000 Hz 组中，TVAL 和 CVAL 的平均频率分别为 849.389 Hz 和 999.597 Hz。延迟组累计注入次数与各策略实际处理的中断数相关。1000 Hz 延迟组中，CVAL 跳过 273 个周期，共 93 次事件，并未补加逻辑 Tick，平均滞后 27.360 ms。处理函数耗时和外部墙钟误差未单独测量。
+
+《第2组-miniEuler展示.mp4》03:34、04:49 展示另一批本机运行结果，常规 1000 Hz 组的 TVAL 和 CVAL 均值分别为 865.76 Hz 和 986.78 Hz。成片中 CVAL 的常规组样本标准差更大。表~\ref{tab:s11-results} 仅统计本节注明的批次。两批结果均显示 CVAL 平均频率更接近目标，轮间波动的变化因批次而异。

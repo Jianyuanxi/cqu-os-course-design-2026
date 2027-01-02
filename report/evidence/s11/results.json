@@ -1,0 +1,742 @@
+{
+  "rounds": {
+    "CVAL-1000-0-01": {
+      "drift_ms": -0.9987200000000085,
+      "error_pct": 0.19974348865666797,
+      "events": 0,
+      "hz": 1001.9974348865667,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-1000-0-02": {
+      "drift_ms": 0.0011519999999487496,
+      "error_pct": -0.00023039946916014742,
+      "events": 0,
+      "hz": 999.9976960053084,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-1000-0-03": {
+      "drift_ms": 0.0013599999999502899,
+      "error_pct": -0.0002719992601669219,
+      "events": 0,
+      "hz": 999.9972800073983,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-1000-0-04": {
+      "drift_ms": 1.0019519999999726,
+      "error_pct": -0.20038961767893398,
+      "events": 1,
+      "hz": 997.9961038232107,
+      "injected": 0,
+      "missed": 1
+    },
+    "CVAL-1000-0-05": {
+      "drift_ms": 0.0016160000000375874,
+      "error_pct": -0.0003231989554251413,
+      "events": 0,
+      "hz": 999.9967680104457,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-1000-0-06": {
+      "drift_ms": 2.0020320000000424,
+      "error_pct": -0.40040477275500735,
+      "events": 1,
+      "hz": 995.9959522724499,
+      "injected": 0,
+      "missed": 1
+    },
+    "CVAL-1000-0-07": {
+      "drift_ms": 0.0014240000000276254,
+      "error_pct": -0.0002847991888870638,
+      "events": 0,
+      "hz": 999.9971520081111,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-1000-0-08": {
+      "drift_ms": 0.002143999999981716,
+      "error_pct": -0.00042879816131744517,
+      "events": 0,
+      "hz": 999.9957120183868,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-1000-0-09": {
+      "drift_ms": 0.0021599999999732944,
+      "error_pct": -0.0004319981337630452,
+      "events": 0,
+      "hz": 999.9956800186624,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-1000-0-10": {
+      "drift_ms": 0.0016160000000375874,
+      "error_pct": -0.0003231989554251413,
+      "events": 0,
+      "hz": 999.9967680104457,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-1000-1-01": {
+      "drift_ms": 27.001648000000046,
+      "error_pct": -5.400311800572308,
+      "events": 9,
+      "hz": 945.9968819942769,
+      "injected": 9,
+      "missed": 27
+    },
+    "CVAL-1000-1-02": {
+      "drift_ms": 27.001359999999973,
+      "error_pct": -5.400257311300118,
+      "events": 9,
+      "hz": 945.9974268869988,
+      "injected": 9,
+      "missed": 27
+    },
+    "CVAL-1000-1-03": {
+      "drift_ms": 27.003215999999995,
+      "error_pct": -5.400608463286369,
+      "events": 9,
+      "hz": 945.9939153671363,
+      "injected": 9,
+      "missed": 27
+    },
+    "CVAL-1000-1-04": {
+      "drift_ms": 27.001456000000033,
+      "error_pct": -5.400275474397813,
+      "events": 9,
+      "hz": 945.9972452560219,
+      "injected": 9,
+      "missed": 27
+    },
+    "CVAL-1000-1-05": {
+      "drift_ms": 28.400720000000046,
+      "error_pct": -5.675595350861999,
+      "events": 10,
+      "hz": 943.24404649138,
+      "injected": 9,
+      "missed": 28
+    },
+    "CVAL-1000-1-06": {
+      "drift_ms": 27.001408000000062,
+      "error_pct": -5.400266392849835,
+      "events": 9,
+      "hz": 945.9973360715016,
+      "injected": 9,
+      "missed": 27
+    },
+    "CVAL-1000-1-07": {
+      "drift_ms": 27.001343999999982,
+      "error_pct": -5.400254284116489,
+      "events": 9,
+      "hz": 945.9974571588351,
+      "injected": 9,
+      "missed": 27
+    },
+    "CVAL-1000-1-08": {
+      "drift_ms": 27.00113599999998,
+      "error_pct": -5.400214930711672,
+      "events": 9,
+      "hz": 945.9978506928833,
+      "injected": 9,
+      "missed": 27
+    },
+    "CVAL-1000-1-09": {
+      "drift_ms": 28.001648000000046,
+      "error_pct": -5.6003111413744815,
+      "events": 10,
+      "hz": 943.9968885862552,
+      "injected": 9,
+      "missed": 28
+    },
+    "CVAL-1000-1-10": {
+      "drift_ms": 28.182127999999974,
+      "error_pct": -5.634373245739005,
+      "events": 10,
+      "hz": 943.65626754261,
+      "injected": 9,
+      "missed": 28
+    },
+    "CVAL-500-0-01": {
+      "drift_ms": 0.0015359999999686735,
+      "error_pct": -0.00030719905628302514,
+      "events": 0,
+      "hz": 499.9984640047186,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-500-0-02": {
+      "drift_ms": 0.0016320000000291657,
+      "error_pct": -0.0003263989346351082,
+      "events": 0,
+      "hz": 499.9983680053268,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-500-0-03": {
+      "drift_ms": 0.002912000000021564,
+      "error_pct": -0.0005823966081266007,
+      "events": 0,
+      "hz": 499.99708801695937,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-500-0-04": {
+      "drift_ms": 0.002143999999981716,
+      "error_pct": -0.00042879816131744517,
+      "events": 0,
+      "hz": 499.9978560091934,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-500-0-05": {
+      "drift_ms": -1.9597759999999687,
+      "error_pct": 0.3919236705245567,
+      "events": 0,
+      "hz": 501.9596183526228,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-500-0-06": {
+      "drift_ms": 0.0015359999999686735,
+      "error_pct": -0.00030719905628302514,
+      "events": 0,
+      "hz": 499.9984640047186,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-500-0-07": {
+      "drift_ms": 0.002864000000046829,
+      "error_pct": -0.0005727967190182426,
+      "events": 0,
+      "hz": 499.9971360164049,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-500-0-08": {
+      "drift_ms": 0.002032000000040668,
+      "error_pct": -0.0004063983484002165,
+      "events": 0,
+      "hz": 499.997968008258,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-500-0-09": {
+      "drift_ms": 0.001456000000010782,
+      "error_pct": -0.0002911991520250012,
+      "events": 0,
+      "hz": 499.9985440042399,
+      "injected": 0,
+      "missed": 0
+    },
+    "CVAL-500-0-10": {
+      "drift_ms": 2.0012000000000363,
+      "error_pct": -0.40023903942631023,
+      "events": 1,
+      "hz": 497.99880480286845,
+      "injected": 0,
+      "missed": 1
+    },
+    "CVAL-500-1-01": {
+      "drift_ms": 24.00152,
+      "error_pct": -4.800289407120204,
+      "events": 4,
+      "hz": 475.998552964399,
+      "injected": 4,
+      "missed": 12
+    },
+    "CVAL-500-1-02": {
+      "drift_ms": 24.001551999999982,
+      "error_pct": -4.80029549988277,
+      "events": 4,
+      "hz": 475.99852250058615,
+      "injected": 4,
+      "missed": 12
+    },
+    "CVAL-500-1-03": {
+      "drift_ms": 24.001999999999967,
+      "error_pct": -4.800380798476806,
+      "events": 4,
+      "hz": 475.99809600761597,
+      "injected": 4,
+      "missed": 12
+    },
+    "CVAL-500-1-04": {
+      "drift_ms": 24.007360000000034,
+      "error_pct": -4.801401323372522,
+      "events": 4,
+      "hz": 475.9929933831374,
+      "injected": 4,
+      "missed": 12
+    },
+    "CVAL-500-1-05": {
+      "drift_ms": 24.00140800000006,
+      "error_pct": -4.800268082445075,
+      "events": 4,
+      "hz": 475.9986595877746,
+      "injected": 4,
+      "missed": 12
+    },
+    "CVAL-500-1-06": {
+      "drift_ms": 24.00144000000004,
+      "error_pct": -4.800274175210371,
+      "events": 4,
+      "hz": 475.99862912394815,
+      "injected": 4,
+      "missed": 12
+    },
+    "CVAL-500-1-07": {
+      "drift_ms": 24.061007999999994,
+      "error_pct": -4.81161450604443,
+      "events": 4,
+      "hz": 475.94192746977785,
+      "injected": 4,
+      "missed": 12
+    },
+    "CVAL-500-1-08": {
+      "drift_ms": 24.00260799999998,
+      "error_pct": -4.800496560609941,
+      "events": 4,
+      "hz": 475.9975171969503,
+      "injected": 4,
+      "missed": 12
+    },
+    "CVAL-500-1-09": {
+      "drift_ms": 24.001327999999987,
+      "error_pct": -4.800252850528432,
+      "events": 4,
+      "hz": 475.99873574735784,
+      "injected": 4,
+      "missed": 12
+    },
+    "CVAL-500-1-10": {
+      "drift_ms": 28.00180800000007,
+      "error_pct": -5.600341349165683,
+      "events": 5,
+      "hz": 471.9982932541716,
+      "injected": 4,
+      "missed": 14
+    },
+    "TVAL-1000-0-01": {
+      "drift_ms": 78.00465600000001,
+      "error_pct": -15.600785925481466,
+      "events": null,
+      "hz": 843.9921407451853,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-0-02": {
+      "drift_ms": 69.00409599999996,
+      "error_pct": -13.800706144615265,
+      "events": null,
+      "hz": 861.9929385538474,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-0-03": {
+      "drift_ms": 69.02393599999995,
+      "error_pct": -13.804126368862468,
+      "events": null,
+      "hz": 861.9587363113753,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-0-04": {
+      "drift_ms": 108.006304,
+      "error_pct": -21.600988454737557,
+      "events": null,
+      "hz": 783.9901154526244,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-0-05": {
+      "drift_ms": 69.00409599999996,
+      "error_pct": -13.800706144615265,
+      "events": null,
+      "hz": 861.9929385538474,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-0-06": {
+      "drift_ms": 66.00417600000003,
+      "error_pct": -13.200724947545234,
+      "events": null,
+      "hz": 867.9927505245477,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-0-07": {
+      "drift_ms": 88.00348800000008,
+      "error_pct": -17.600574818390065,
+      "events": null,
+      "hz": 823.9942518160993,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-0-08": {
+      "drift_ms": 65.00540800000005,
+      "error_pct": -13.000940981822339,
+      "events": null,
+      "hz": 869.9905901817766,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-0-09": {
+      "drift_ms": 70.004032,
+      "error_pct": -14.000693498407633,
+      "events": null,
+      "hz": 859.9930650159237,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-0-10": {
+      "drift_ms": 71.0036,
+      "error_pct": -14.20061775555216,
+      "events": null,
+      "hz": 857.9938224444784,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-1000-1-01": {
+      "drift_ms": 103.00187199999999,
+      "error_pct": -20.600297272487012,
+      "events": null,
+      "hz": 793.9970272751299,
+      "injected": 7,
+      "missed": null
+    },
+    "TVAL-1000-1-02": {
+      "drift_ms": 86.00195199999999,
+      "error_pct": -17.20032324993804,
+      "events": null,
+      "hz": 827.9967675006196,
+      "injected": 8,
+      "missed": null
+    },
+    "TVAL-1000-1-03": {
+      "drift_ms": 94.04568000000002,
+      "error_pct": -18.807417754313963,
+      "events": null,
+      "hz": 811.9258224568604,
+      "injected": 8,
+      "missed": null
+    },
+    "TVAL-1000-1-04": {
+      "drift_ms": 85.001936,
+      "error_pct": -17.00032137475564,
+      "events": null,
+      "hz": 829.9967862524436,
+      "injected": 8,
+      "missed": null
+    },
+    "TVAL-1000-1-05": {
+      "drift_ms": 88.001312,
+      "error_pct": -17.600216217032642,
+      "events": null,
+      "hz": 823.9978378296736,
+      "injected": 8,
+      "missed": null
+    },
+    "TVAL-1000-1-06": {
+      "drift_ms": 90.00160000000007,
+      "error_pct": -18.000262399160317,
+      "events": null,
+      "hz": 819.9973760083968,
+      "injected": 8,
+      "missed": null
+    },
+    "TVAL-1000-1-07": {
+      "drift_ms": 87.06633599999996,
+      "error_pct": -17.41095725347926,
+      "events": null,
+      "hz": 825.8904274652074,
+      "injected": 8,
+      "missed": null
+    },
+    "TVAL-1000-1-08": {
+      "drift_ms": 90.00139200000007,
+      "error_pct": -18.00022828736445,
+      "events": null,
+      "hz": 819.9977171263555,
+      "injected": 8,
+      "missed": null
+    },
+    "TVAL-1000-1-09": {
+      "drift_ms": 94.00139200000001,
+      "error_pct": -18.800226060170644,
+      "events": null,
+      "hz": 811.9977393982936,
+      "injected": 8,
+      "missed": null
+    },
+    "TVAL-1000-1-10": {
+      "drift_ms": 86.00144000000004,
+      "error_pct": -17.200238463313223,
+      "events": null,
+      "hz": 827.9976153668678,
+      "injected": 8,
+      "missed": null
+    },
+    "TVAL-500-0-01": {
+      "drift_ms": 46.00371200000003,
+      "error_pct": -9.200674094195529,
+      "events": null,
+      "hz": 453.99662952902236,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-0-02": {
+      "drift_ms": 46.00499200000002,
+      "error_pct": -9.200906538149127,
+      "events": null,
+      "hz": 453.99546730925437,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-0-03": {
+      "drift_ms": 72.00592,
+      "error_pct": -14.401013492000255,
+      "events": null,
+      "hz": 427.99493253999873,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-0-04": {
+      "drift_ms": 42.00505599999998,
+      "error_pct": -8.400926249833764,
+      "events": null,
+      "hz": 457.9953687508312,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-0-05": {
+      "drift_ms": 44.00648000000002,
+      "error_pct": -8.801181936682099,
+      "events": null,
+      "hz": 455.9940903165895,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-0-06": {
+      "drift_ms": 42.02185600000002,
+      "error_pct": -8.404003844183968,
+      "events": null,
+      "hz": 457.97998077908017,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-0-07": {
+      "drift_ms": 40.00483199999999,
+      "error_pct": -8.000889079407932,
+      "events": null,
+      "hz": 459.99555460296034,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-0-08": {
+      "drift_ms": 34.00473599999992,
+      "error_pct": -6.800882782038287,
+      "events": null,
+      "hz": 465.99558608980857,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-0-09": {
+      "drift_ms": 44.00396800000001,
+      "error_pct": -8.800723757456263,
+      "events": null,
+      "hz": 455.9963812127187,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-0-10": {
+      "drift_ms": 64.00505600000001,
+      "error_pct": -12.800881757483673,
+      "events": null,
+      "hz": 435.99559121258164,
+      "injected": 0,
+      "missed": null
+    },
+    "TVAL-500-1-01": {
+      "drift_ms": 68.00137600000006,
+      "error_pct": -13.600237772145647,
+      "events": null,
+      "hz": 431.99881113927177,
+      "injected": 4,
+      "missed": null
+    },
+    "TVAL-500-1-02": {
+      "drift_ms": 68.00172799999999,
+      "error_pct": -13.600298597368043,
+      "events": null,
+      "hz": 431.9985070131598,
+      "injected": 4,
+      "missed": null
+    },
+    "TVAL-500-1-03": {
+      "drift_ms": 94.00164799999999,
+      "error_pct": -18.80026763431788,
+      "events": null,
+      "hz": 405.9986618284106,
+      "injected": 4,
+      "missed": null
+    },
+    "TVAL-500-1-04": {
+      "drift_ms": 64.00356800000002,
+      "error_pct": -12.800622254759594,
+      "events": null,
+      "hz": 435.99688872620203,
+      "injected": 4,
+      "missed": null
+    },
+    "TVAL-500-1-05": {
+      "drift_ms": 62.00224000000004,
+      "error_pct": -12.400392446241836,
+      "events": null,
+      "hz": 437.9980377687908,
+      "injected": 4,
+      "missed": null
+    },
+    "TVAL-500-1-06": {
+      "drift_ms": 72.00185600000003,
+      "error_pct": -14.400317746020528,
+      "events": null,
+      "hz": 427.99841126989736,
+      "injected": 4,
+      "missed": null
+    },
+    "TVAL-500-1-07": {
+      "drift_ms": 66.00273600000001,
+      "error_pct": -13.20047496700098,
+      "events": null,
+      "hz": 433.9976251649951,
+      "injected": 4,
+      "missed": null
+    },
+    "TVAL-500-1-08": {
+      "drift_ms": 68.00331200000004,
+      "error_pct": -13.600572309809024,
+      "events": null,
+      "hz": 431.9971384509549,
+      "injected": 4,
+      "missed": null
+    },
+    "TVAL-500-1-09": {
+      "drift_ms": 68.00164800000003,
+      "error_pct": -13.600284773461386,
+      "events": null,
+      "hz": 431.9985761326931,
+      "injected": 4,
+      "missed": null
+    },
+    "TVAL-500-1-10": {
+      "drift_ms": 70.049584,
+      "error_pct": -14.008527602334732,
+      "events": null,
+      "hz": 429.95736198832634,
+      "injected": 4,
+      "missed": null
+    }
+  },
+  "summary": {
+    "CVAL-1000-0": {
+      "drift_ms": 0.20167359999999634,
+      "error_pct": -0.04033452939014183,
+      "events": 2,
+      "failed": 0,
+      "hz": 999.5966547060985,
+      "injected": 0,
+      "max_abs_error_pct": 0.40040477275500735,
+      "missed": 2,
+      "sd_hz": 1.5780067847744013,
+      "success": 10
+    },
+    "CVAL-1000-1": {
+      "drift_ms": 27.359606400000015,
+      "error_pct": -5.471246839521009,
+      "events": 93,
+      "failed": 0,
+      "hz": 945.2875316047899,
+      "injected": 90,
+      "max_abs_error_pct": 5.675595350861999,
+      "missed": 273,
+      "sd_hz": 1.1558923394676421,
+      "success": 10
+    },
+    "CVAL-500-0": {
+      "drift_ms": 0.00575360000001357,
+      "error_pct": -0.0011537754937842215,
+      "events": 1,
+      "failed": 0,
+      "hz": 499.99423112253106,
+      "injected": 0,
+      "max_abs_error_pct": 0.40023903942631023,
+      "missed": 1,
+      "sd_hz": 0.9336064133309104,
+      "success": 10
+    },
+    "CVAL-500-1": {
+      "drift_ms": 24.40820320000001,
+      "error_pct": -4.881561455285623,
+      "events": 41,
+      "failed": 0,
+      "hz": 475.5921927235719,
+      "injected": 40,
+      "max_abs_error_pct": 5.600341349165683,
+      "missed": 122,
+      "sd_hz": 1.2628904230082267,
+      "success": 10
+    },
+    "TVAL-1000-0": {
+      "drift_ms": 75.30637920000001,
+      "error_pct": -15.061086504002946,
+      "events": null,
+      "failed": 0,
+      "hz": 849.3891349599705,
+      "injected": 0,
+      "max_abs_error_pct": 21.600988454737557,
+      "missed": null,
+      "sd_hz": 26.632821116966575,
+      "success": 10
+    },
+    "TVAL-1000-1": {
+      "drift_ms": 90.31249120000001,
+      "error_pct": -18.06204883320152,
+      "events": null,
+      "failed": 0,
+      "hz": 819.3795116679848,
+      "injected": 79,
+      "max_abs_error_pct": 20.600297272487012,
+      "missed": null,
+      "sd_hz": 10.954749264785603,
+      "success": 10
+    },
+    "TVAL-500-0": {
+      "drift_ms": 47.4066608,
+      "error_pct": -9.48120835314309,
+      "events": null,
+      "failed": 0,
+      "hz": 452.59395823428457,
+      "injected": 0,
+      "max_abs_error_pct": 14.401013492000255,
+      "missed": null,
+      "sd_hz": 11.548249891693295,
+      "success": 10
+    },
+    "TVAL-500-1": {
+      "drift_ms": 70.00696960000002,
+      "error_pct": -14.001199610345965,
+      "events": null,
+      "failed": 0,
+      "hz": 429.9940019482702,
+      "injected": 40,
+      "max_abs_error_pct": 18.80026763431788,
+      "missed": null,
+      "sd_hz": 8.894170900171366,
+      "success": 10
+    }
+  }
+}

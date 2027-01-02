@@ -1,0 +1,137 @@
+\chapter{系统实现过程}
+本章仿真结果采用第 2 组的原版基线记录。构建环境见 \code{evidence/env.txt}，原始串口、测试输入及调试记录见 \code{evidence/run-base/}。实机截图按《第2组-miniEuler展示.mp4》的时码标注，接线照片见 \code{report/images/board-connection.jpg}。除注明的源码相对位置外，材料路径均相对于本仓库根目录。
+
+\section{环境配置与裸机启动（lab1）}
+\subsection{实验环境与工程构建}
+\begin{records}{项目}{环境}{配置与版本}
+宿主与交叉工具链 & WSL2、Ubuntu 24.04.4 LTS x86\_64 & AArch64 GCC 13.3.0、Binutils 2.42 \\
+虚拟机 & QEMU 8.2.2 & virt、Cortex-A53、1 核、256 MiB、GICv3 \\
+构建与调试 & CMake 3.28.3、Make 4.3 & Python 3.12.3、GDB 15.1、DTC 1.7.0 \\
+\end{records}
+\begin{lstlisting}
+cmake -S lab1/src -B out/manual1
+cmake --build out/manual1 --parallel 4 --verbose
+aarch64-linux-gnu-readelf -h -lW out/manual1/miniEuler.elf
+bash tools/qemu.sh out/manual1/miniEuler.elf
+\end{lstlisting}
+\shot{00}{03 版 lab1 构建环境与默认 ELF 头摘录}{}
+\subsection{链接与装载}
+\code{ENTRY(__text_start)} 将 ELF 入口置于 \code{0x40200000}。LOAD 段的 VA 与 PA 均为该地址，大小为 \code{0x020178} 字节，映像落在 \code{[0x40000000,0x50000000)} 内，无 INTERP。QEMU 使用 ELF 的装载地址及入口。BIN 保存裸字节，MAP 用于定位符号和段归属\cite{tools}。
+
+\subsection{启动汇编与串口输出}
+入口 \code{OsElxState} 的首条指令读取 \code{CurrentEL}。\code{Start} 建立执行环境，设置对齐的 SP，并用存储指令遍历 BSS 清零。随后 \code{OsEnterMain} 调用 \code{main}，通过对 PL011 数据寄存器的设备写入逐字节发出标记。GDB 停在 \code{main} 时 PC 为 \code{0x402000d8}，SP 与栈顶符号同为 \code{0x40220140}。
+\sourceframe{C01}{lab1 的 BSS 清零循环、栈对齐与 C 入口跳转}{fig:src-boot}
+图~\ref{fig:src-boot} 的第 81--84 行从起始地址逐次写入 8 字节的零值，到段尾即结束。第 86--87 行把链接器给出的栈顶清除低四位，保证 16 字节对齐。入口的 EL1 快速路径直达 \code{Start}。若经 EL2 路径，汇编以 \code{ELR_EL2} 指定相同目标，以 \code{SPSR_EL2} 选择 EL1h 后执行 \code{eret}。本组的 GDB 记录核对了入口指令和最终 SP。独立调试时，QEMU 以 \code{-S} 停在首条指令，调试器通过远程目标连接后再下断点\cite{gdb}。
+
+\subsection{运行结果与分析}
+\shot{01}{03 版 lab1 启动断点与默认／组号标记对照}{}
+\begin{records}{观察项}{默认构建}{组号构建}
+串口标记 & \code{AArch64 Bare Metal [OS-L1]} & \code{AArch64 Bare Metal [OS-G02]} \\
+ELF 入口 & \code{0x40200000} & \code{0x40200000} \\
+末尾字节 & \code{0d 0a} & \code{0d 0a} \\
+BIN SHA-256（前 12 位） & \code{40d91b961f33} & \code{de5c62452a6a} \\
+\end{records}
+完整 ELF 和 BIN 校验值见 \code{evidence/lab1-group/}。03 的发送循环排除字符串结束 NUL，回车和换行均是实际发送的字节。02 的原始循环按含终止符的数组长度发送，源码可见额外的 NUL 写入。BSS 的零值由启动代码建立。
+
+\section{简单打印测试（lab2）}
+\subsection{串口驱动与格式化输出}
+\code{PRT_Printf} 用 \code{va_start} 取参数列表并交给 \code{TryPrintf} 和 \code{vsnprintf_s}。格式化器按格式取有符号整数、无符号整数或字符串指针，调用结束后由 \code{va_end} 收尾。输出经 \code{TryPutc} 进入 \code{uart_poll_send}，后者轮询 PL011 标志寄存器的 TXFF，待发送 FIFO 有空位后写数据寄存器\cite{pl011}。
+\sourceframe{C02}{lab2 的 PL011 轮询、换行处理和缓冲区输出循环}{fig:src-print}
+图~\ref{fig:src-print} 中，格式化先生成内存字符串，发送循环再逐字节扫描到 NUL。输出层对每个 LF 补发一次 CR，所以带换行的格式化串可能在两层之间改变字节数。测试将长串的开始和结束标记放在独立打印调用中，使 511 字节统计只涵盖负载。
+\subsection{缓冲区边界测试与结果}
+\par\noindent\begin{minipage}{\linewidth}
+\shot{02}{03 版 lab2 四类格式化输入与 512 字节负载测试}{}
+\begin{records}{输入}{本组观测}{解释}
+\texttt{\%d \%u \%x \%s} & \texttt{-7 42 2a OK} & 四种基本格式符合输入 \\
+512 个 A & \code{BEGIN>} 和 \code{<END} 之间 511 字节 & 512 字节缓冲区的最后一位留给 NUL \\
+换行 & \code{0a 0d} & 封装在 LF 之后补发 CR \\
+\end{records}
+\end{minipage}
+长串返回 \code{rc=0}，表示封装返回 \code{OS_OK}。要判断实际发送量，需对两个标记之间的原始字节计数。
+
+\section{异常处理与系统调用（lab4）}
+\subsection{异常向量与寄存器保存}
+\code{prt_reset_vector.S} 设置 \code{VBAR_EL1}。主程序写入 EL0 返回状态和入口地址后执行 \code{eret}，EL0 的 \code{svc \#0} 进入 \code{VBAR_EL1+0x400} 的低异常级 AArch64 同步入口\cite{arch}。现场数组按 x30 至 x0 排列，因此 x8 对应下标 22，x0 对应下标 30。处理函数用 ESR[31:26] 判断 SVC，用 x8 选择服务。在这条路径上，SVC 是由当前指令引起的同步异常，向量选择由来源异常级、执行状态及异常类别共同确定。ESR 的 EC 字段识别异常类别，服务号来自保存的通用寄存器，两个字段承担不同职责。
+\sourceframe{C04}{lab4 从异常现场取 EC、x8 与 x0 并分发服务}{fig:src-svc}
+\subsection{调用号对照与结果}
+\shot{04}{03 版 lab4 的 SVC 调用号 1／99 与串口响应}{}
+\begin{records}{调用号}{现场与返回位置}{本组观测}
+1 & ESR \code{0x56000000}，EC \code{0x15}，下一条 \code{0x40200174} & x0 指向 \code{Hello, my first system call!} \\
+99 & ESR \code{0x56000000}，EC \code{0x15}，下一条 \code{0x4020017c} & 串口输出 \code{Unimplemented syscall.} \\
+\end{records}
+GDB 归档记录了第一次 ESR、x8 与 x0 字符串。两处返回位置由反汇编中的 SVC 下一条指令确认。第二次响应说明第一次处理已返回 EL0。实验演示异常分发和返回，未建立独立用户栈、用户指针校验和地址空间隔离。
+
+\section{时钟中断与 Tick（lab5）}
+\subsection{中断分发与采样方法}
+\code{CoreTimerInit} 按 $F/f_{\mathrm{target}}$ 设置 \code{CNTP_TVAL_EL0}。IRQ 入口读取 GIC INTID，经 \code{OsTickDispatcher} 增加 \code{g_uniTicks} 并重装相对定时器，再由 \code{OsHwiClear} 完成此次中断。5c 将目标从 1000 Hz 改为 500 Hz。
+\begin{equation}
+\Delta t=\frac{\Delta C}{F},\qquad f_{\mathrm{obs}}=\frac{\Delta N F}{\Delta C}.
+\end{equation}
+\subsection{采样结果}
+\shot{05}{03 版 lab5／5c 单轮对照，目标为 1000／500 Hz}{}
+\begin{records}{目标与重装周期}{末次增量 $\Delta C,\Delta N$}{实测频率与相对偏差}
+1000 Hz，62500 & 31250008，456 & 912.00 Hz，$-8.80\%$ \\
+500 Hz，125000 & 31250016，223 & 446.00 Hz，$-10.80\%$ \\
+\end{records}
+计数器频率为 62500000 Hz，两组均约半秒。本节的 912.00／446.00 Hz 来自 03 版各一次原版基线，S11 的 80 轮定时策略对照见第 3 章。1000 Hz 组代入 $456\times62500000/31250008$ 得 912.00 Hz。十个样本均是累计量，取末次即可。相对重装把本次处理前的延迟带入下一周期。计数器和模拟定时器共享时间基础，数据用于比较逻辑 Tick 与计数器，未测外部墙钟误差。按末次窗口折算，1000 Hz 组累计 456 次，距离同一窗口的理论约 500 次差 44 次。500 Hz 组累计 223 次，距离理论约 250 次差 27 次。这些差值反映软件 Tick 累计与理想周期数的差距，单凭计数无法判断分别有多少来自 IRQ 响应、模拟器调度或重装路径。第 3 章用同机 A/B 对照进一步检验重装策略。
+
+\section{任务创建与调度（lab6）}
+\subsection{状态与第一次切换}
+\code{PRT_TaskCreate} 建立 TCB，\code{OsTskContextInit} 预置栈上首个任务现场。\code{PRT_TaskResume} 将任务加入就绪队列。首次 \code{OsActivate} 选择最高优先级的就绪任务并恢复上下文。任务函数返回后经 \code{OsTaskExit} 退出就绪队列，随后重新调度\cite{book}。
+\sourceframe{C06}{lab6 创建任务时的栈分配、现场初始化与挂起状态}{fig:src-task}
+图~\ref{fig:src-task} 的资源申请失败时把 TCB 归还空闲链表。成功时构造的首个恢复地址指向统一入口 \code{OsTskEntry}，由它调用任务体并在返回时进入退出路径。第 237 行设置 \code{OS_TSK_SUSPEND} 和 \code{OS_TSK_INUSE} 两个状态位，说明 Create 成功只建立任务对象。后续 Resume 才把任务交给优先级选择。
+\subsection{优先级交换结果}
+\shot{06}{03 版 lab6／6c 交换任务优先级后的运行顺序}{}
+\begin{records}{任务 1／2 优先级}{运行顺序与次数}{退出与空闲}
+30／35 & 任务 1 连续 10 次，任务 2 连续 10 次 & 依此退出，共两次 exit，最后 IDLE \\
+35／30 & 任务 2 连续 10 次，任务 1 连续 10 次 & 依此退出，共两次 exit，最后 IDLE \\
+\end{records}
+保持创建顺序，运行顺序随优先级交换。启动文本 \code{Test1Task} 未纳入计数。本组两次均保持创建顺序和循环次数，唯一变动是任务优先级。交换后首先变化的是调度选择，任务内部的运行次数保持不变。该对照覆盖不同优先级的选择和退出调度，同优先级轮转、任务延时与资源回收需单独验证。
+
+\section{信号量与同步（lab7）}
+\subsection{等待、唤醒与初值对照}
+计数信号量用整数记录可用许可，Pend 取得许可，Post 归还许可或唤醒等待者\cite{book}。在本实验中，任务 2（优先级 30）执行 Pend，任务 1（优先级 35）执行 Post。信号量为空且永久等待时，\code{OsSemPendListPut} 将当前任务挂入等待链并从就绪队列移除。Post 经 \code{OsSemPendListGet} 取等待者，恢复其就绪资格。
+\shot{07}{03 版 lab7／7c 在信号量初值 0／1 下的 P/V 事件}{}
+\begin{records}{信号量初值}{串口事件顺序}{调度解释}
+0 & P 进入 $\to$ V 进入 $\to$ P 返回 $\to$ 任务 2 退出 $\to$ V 返回 & 任务 2 先阻塞，唤醒后抢占任务 1 \\
+1 & P 进入 $\to$ P 返回 $\to$ 任务 2 退出 $\to$ V 进入 $\to$ V 返回 & Pend 直接扣减计数，任务 2 连续执行 \\
+\end{records}
+\subsection{接口边界与错误码}
+\begin{records}{独立探测}{返回码}{状态与宏}
+空信号量，等待 0 & \code{0x02000705} & \code{OS_ERRNO_SEM_UNAVAILABLE}，立即返回 \\
+空信号量，等待 5 & \code{0x02000712} & \code{OS_ERRNO_SEM_FUNC_NOT_SUPPORT}，入等待链前拒绝 \\
+非法句柄 & \code{0x02000702} & \code{OS_ERRNO_SEM_INVALID}，句柄检查失败 \\
+\end{records}
+同一探测信号量随后成功 Post、零等待 Pend，串口输出 \code{probe reuse OK}。该顺序验证拒绝请求后仍可复用信号量。图~\ref{fig:src-sem} 中，已有许可时可直接返回成功。许可不足时才检查等待参数，只有永久等待路径把 TCB 加入等待链并触发调度。两组 P/V 对照检验的是许可是否可用对调度顺序的影响，错误码探测使用另一只信号量，因而不会改变主对照的初始计数。
+\sourceframe{C07}{lab7 的许可快路径、等待参数检查与入等待链条件}{fig:src-sem}
+
+\section{分页内存管理（lab8）}
+\subsection{地址布局与页表建立}
+\code{start.S} 调用 \code{mmu_init}，失败时跳到 \code{OsEnterReset}。成功路径用 \code{mmu_setup_pgtables} 建立各级表，\code{mmu_add_map} 填入块或页描述符。4 KiB 是翻译粒度，L2 块覆盖 2 MiB，L3 页覆盖 4 KiB。链接脚本预留 8 MiB 页表区域，分配器上限为 \code{0x8000} 字节。
+\begin{records}{区域}{起始 VA = PA 与长度}{类型与末级}
+镜像、栈与页表 & \code{0x40200000}，16 MiB & 普通缓存共享内存，L2 块 \\
+GICD 与 GICR & \code{0x08000000}，16 MiB & Device-nGnRnE，L2 块 \\
+PL011 & \code{0x09000000}，4 KiB & Device-nGnRnE，L3 页 \\
+\end{records}
+\subsection{寄存器与地址转换}
+\sourceframe{C08}{lab8 的寄存器采集、地址转换指令和 PAR 错误检查}{fig:src-par}
+\shot{08}{03 版 lab8 控制寄存器与四个虚拟地址的 PAR 读数}{}
+GDB 与串口核对得到 TTBR0=\code{0x40a00000}、SCTLR=\code{0xc5183d}。M、C、I 三位均置位，TCR=\code{0x80003520}，MAIR=\code{0xff440c0400}。执行 \code{AT S1E1R} 与 ISB 后读 PAR。主程序、GICD 和 PL011 三个地址均转换到同址 PA。相邻页 \code{0x09001000} 的 PAR 为 \code{0x80f}，F=1，未进行解引用。探测只覆盖表列地址，未验证高半区映射。lab10 在 \code{ShellTask} 中读取 SCTLR=\code{0xc50838}，其中 M=0。测试中的正例检查了普通内存和两处设备地址，负例紧贴 UART 单页的下一页，用于检验页表是否意外扩大了覆盖范围。成功时从 PAR 取物理页基址，再与原虚拟地址的低 12 位合成 PA。失败时最低位已标记 fault，故只报告错误。L2 块与 L3 页的选择在覆盖范围和页表开销之间取舍，UART 相邻页探测为末级限定提供了证据。
+
+\section{串口中断与 Shell（lab10）}
+\subsection{字符接收与派发}
+\code{main} 先初始化任务、信号量和 Shell，再使能串口接收中断。\code{OsHwiDispatch} 按 IRQ 33 调用 \code{OsUartRxHandle}，排空 FIFO，成功入队时通知 Shell。\code{ShellTask} 读取环形队列，编辑独立的行缓冲，收到行终止后按整行内容派发。环形队列的 272 格留一格判满，最多保留 271 个未消费字符。行缓冲也允许 271 个字符，其限制针对单行。
+\sourceframe{C10A}{lab10 中断侧的 FIFO 读取、环形队列判满和信号量通知}{fig:src-rx}
+图~\ref{fig:src-rx} 中，写指针下一格等于读指针时进入丢弃状态。丢失后，接收侧寻找下一个可发布的换行，把它编码成值为 0 的错误标记。驱动先提交字符位置再发信号量，通知失败时回滚写指针并继续等待行边界。PL011 的 RXFE 位决定 FIFO 读取循环何时停止\cite{pl011}。
+\subsection{交互与边界测试}
+\shot{10}{02／03 版短命令对照及 03 版 lab10c 满队列恢复}{}
+\begin{records}{项目}{实际输入}{本组串口结果}
+前缀 & \code{topxxx} 后接 CR & 02 输出两项任务，03 报 \code{unknown command} \\
+常规与突发 & \code{top} 和间隔／连续输入 \code{tick} & 优先级 9、63，栈各 4096 字节。间隔读数 2、232，突发两次均为 1374 \\
+编辑与换行 & \code{tox}、退格、\code{p}；CR、LF、CRLF & 退格后执行 \code{top}，CRLF 只提交一次。常规测试共 13 个提示符 \\
+单行上限 & 分批发 271／272 个 \code{a} & 分别报未知命令、\code{line too long} \\
+RX 队列满载 & 10c 暂停消费并发送 300 个 \code{z} & 入队 271、丢 29，回车触发 \code{RX error; dropped=29}，下一条 \code{top} 成功 \\
+\end{records}
+\code{top} 遍历 \code{g_runQueue}，报告就绪任务字段。两次命令若在同一个 Tick 内处理，读数可以相同。满队列后接收端丢弃残行，在下一次可入队的行终止处发错误标记，Shell 清理当前行后继续消费。
+\sourceframe{C10B}{lab10 任务侧的取字符临界区、CRLF 折叠与精确匹配}{fig:src-shell}
+图~\ref{fig:src-shell} 中，任务先等待通知，再短暂屏蔽中断以读取字符及推进读指针。处理行时使用 \code{afterCR} 忽略紧跟 CR 的 LF。收到结束符后，优先报告丢失和超长条件，然后按长度和字符判断命令，最后同时清空长度与溢出标志。由此，行缓冲满和环形队列满在用户侧分别得到 \code{line too long} 与 \code{RX error}。

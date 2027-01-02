@@ -1,0 +1,32 @@
+cmake -S lab5/src -B out/TVAL-500-1 -DCONTROL=ON -DS11_DELAY=ON -DS11_CVAL=OFF
+-- The C compiler identification is GNU 11.4.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/aarch64-linux-gnu-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/aarch64-linux-gnu-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/s11-c-cdm3p0gt/out/TVAL-500-1
+cmake --build out/TVAL-500-1 --parallel 6
+Scanning dependencies of target bsp
+[ 21%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicd_init.c.obj
+[ 21%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gic_init.c.obj
+[ 21%] Building C object kernel/hwi/CMakeFiles/hwi.dir/prt_gicr_init.c.obj
+[ 28%] Building C object kernel/tick/CMakeFiles/tick.dir/prt_tick.c.obj
+[ 35%] Building ASM object bsp/CMakeFiles/bsp.dir/start.S.obj
+[ 42%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_reset_vector.S.obj
+[ 50%] Building C object bsp/CMakeFiles/bsp.dir/vsnprintf_s.c.obj
+[ 57%] Building C object bsp/CMakeFiles/bsp.dir/print.c.obj
+[ 57%] Built target tick
+[ 64%] Building ASM object bsp/CMakeFiles/bsp.dir/prt_vector.S.obj
+[ 71%] Building C object bsp/CMakeFiles/bsp.dir/prt_exc.c.obj
+[ 78%] Building C object bsp/CMakeFiles/bsp.dir/hwi_init.c.obj
+[ 78%] Built target hwi
+[ 85%] Building C object bsp/CMakeFiles/bsp.dir/timer.c.obj
+[ 85%] Built target bsp
+[ 92%] Building C object CMakeFiles/miniEuler.elf.dir/main.c.obj
+[100%] Linking C executable miniEuler.elf
+[100%] Built target miniEuler.elf

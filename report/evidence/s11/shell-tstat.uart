@@ -1,0 +1,37 @@
+            _       _ _____      _             _             _   _ _   _ _   _           
+  _ __ ___ (_)_ __ (_) ____|   _| | ___ _ __  | |__  _   _  | | | | \ | | | | | ___ _ __ 
+ | '_ ` _ \| | '_ \| |  _|| | | | |/ _ \ '__| | '_ \| | | | | |_| |  \| | | | |/ _ \ '__|
+ | | | | | | | | | | | |__| |_| | |  __/ |    | |_) | |_| | |  _  | |\  | |_| |  __/ |   
+ |_| |_| |_|_|_| |_|_|_____\__,_|_|\___|_|    |_.__/ \__, | |_| |_|_| \_|\___/ \___|_|   
+                                                     |___/                               
+
+miniEuler # help
+top - list ready tasks
+tick - show current tick
+help - list commands
+tstat - show timer and UART statistics
+miniEuler # 
+miniEuler # helpx
+unknown command
+miniEuler # tstatx
+unknown command
+miniEuler # topxxx
+unknown command
+miniEuler # tickx
+unknown command
+miniEuler # hel
+unknown command
+miniEuler # tsta
+unknown command
+miniEuler # top
+PID		Priority	Stack Size
+1		63		4096
+0		9		4096
+Total 2 tasks
+miniEuler # tick
+Current Tick: 16
+miniEuler # tstat
+mode=CVAL CNTFRQ=62500000 target_hz=1000 cycles=10533637 ticks=167 hz=990.87 error_pct=-0.91 missed=0 events=0 dropped=0
+miniEuler # tstat
+mode=CVAL CNTFRQ=62500000 target_hz=1000 cycles=23131898 ticks=368 hz=994.30 error_pct=-0.57 missed=1 events=1 dropped=0
+miniEuler # 

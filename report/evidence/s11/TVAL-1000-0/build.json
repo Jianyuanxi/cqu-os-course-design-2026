@@ -1,0 +1,10 @@
+{
+  "src": "/tmp/s11-c-cdm3p0gt/lab5/src",
+  "flags": {
+    "CONTROL": "OFF",
+    "S11_DELAY": "OFF",
+    "S11_CVAL": "OFF"
+  },
+  "elf_sha256": "6282b9583bdfe40613001639fdff6f9e004cb805f520e670df5ea623107e5a4b",
+  "elf_bytes": 264032
+}

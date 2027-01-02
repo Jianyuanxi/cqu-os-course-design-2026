@@ -36,6 +36,9 @@
 \setlength{\parskip}{2bp}
 \setlength{\emergencystretch}{2em}
 \linespread{1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \renewcommand{\normalsize}{\fontsize{12bp}{17.5bp}\selectfont}
 \AtBeginDocument{\normalsize\pagestyle{plain}}
 \setcounter{tocdepth}{2}
@@ -62,11 +65,20 @@
 \newcommand{\shot}[3]{%
  \par\medskip\noindent\begin{minipage}{\linewidth}\centering
  \IfFileExists{images/S#1.png}{%
- \includegraphics[width=.92\linewidth,height=.36\textheight,keepaspectratio]{images/S#1.png}}{%
+ \includegraphics[width=.99\linewidth,height=.38\textheight,keepaspectratio]{images/S#1.png}}{%
  \fcolorbox{black!50}{white}{\parbox[c][37mm][c]{.88\linewidth}{\centering
  {\small\ttfamily images/S#1.png}\par\medskip
  {\kaishu\small #3\par}}}}%
  \captionof{figure}{#2}\label{fig:S#1}\end{minipage}\par\medskip}
+\newcommand{\boardframe}[4]{%
+ \par\medskip\noindent\begin{minipage}{\linewidth}\centering
+ \includegraphics[width=.99\linewidth,height=.37\textheight,keepaspectratio]{images/#1.png}%
+ \captionof{figure}{#2}\label{#4}%
+ {\small #3\par}\end{minipage}\par\medskip}
+\newcommand{\sourceframe}[3]{%
+ \par\medskip\noindent\begin{minipage}{\linewidth}\centering
+ \includegraphics[width=\linewidth,height=.49\textheight,keepaspectratio]{images/#1.png}%
+ \captionof{figure}{#2}\label{#3}\end{minipage}\par\medskip}
 \newenvironment{records}[3]{%
  \par\smallskip\noindent\begin{minipage}{\linewidth}\small
  \begin{tabular}{@{}P{.25\linewidth}P{.30\linewidth}P{\dimexpr.45\linewidth-4\tabcolsep\relax}@{}}
